@@ -18,6 +18,25 @@ import prepare
 
 
 class BuildTests(unittest.TestCase):
+    def test_large_sync_failure_summary(self):
+        import tempfile
+        from contextlib import redirect_stdout
+        with tempfile.TemporaryDirectory(dir=BASE) as folder:
+            tree = Path(folder)
+            for suite in ("TelegramCoreTests", "TelegramCoreTestsLeanSyncCore"):
+                path = tree / "bazel-testlogs/submodules/TelegramCore" / suite / "test.log"
+                path.parent.mkdir(parents=True)
+                path.write_text("noise\n" * 190000 +
+                                "/private/X.swift:53: error: -[Suite testOne] : XCTAssertEqual failed: PRIVATE_DATA\n"
+                                "Test Case '-[Module.Suite testOne]' failed (0.4 seconds).\n",
+                                encoding="utf-8")
+            output = io.StringIO()
+            with redirect_stdout(output):
+                build.sync_diagnostics(tree)
+            self.assertEqual(output.getvalue().count("X.swift:53 XCTAssertEqual"), 2)
+            self.assertEqual(output.getvalue().count("Module.Suite.testOne"), 2)
+            self.assertNotIn("PRIVATE_DATA", output.getvalue())
+
     def test_story_and_status_gates(self):
         diff = prepare.PATCH.read_text(encoding="utf-8")
         for marker in ["current.contains(.stories)", "secret || !mask.contains(.reads)",

@@ -83,6 +83,29 @@ def run_redacted(command, cwd, config):
         require(process.wait() == 0, "Telegram Make.py failed. IPA will not be published.")
 
 
+def sync_diagnostics(tree):
+    # Bazel suppresses an entire test transcript over 1 MiB. Never publish raw fixture data.
+    for suite in ("TelegramCoreTests", "TelegramCoreTestsLeanSyncCore"):
+        path = tree / "bazel-testlogs/submodules/TelegramCore" / suite / "test.log"
+        found = set()
+        try:
+            with path.open(encoding="utf-8", errors="replace") as log:
+                for line in log:
+                    case = re.search(r"Test Case '[-+]\[([\w.]+) (\w+)\]' failed", line)
+                    source = re.search(r"([\w.-]+\.swift:\d+)(?::\d+)?: error:", line)
+                    if case:
+                        found.add(".".join(case.groups()))
+                    if source:
+                        assertion = re.search(r"\b(XCTAssert\w*|XCTFail|XCTUnwrap)\b", line)
+                        found.add(source[1] + (" " + assertion[1] if assertion else ""))
+        except OSError:
+            print(suite, "test.log unavailable", flush=True)
+            continue
+        print(suite, "XCTest failure locations:", len(found), flush=True)
+        for item in sorted(found)[:150]:
+            print("  XCTest:", item, flush=True)
+
+
 def choose_runtime(runtimes):
     for version in ("26.5", "27.1", "27.0"):
         for runtime in runtimes:
@@ -154,7 +177,12 @@ def build(tree, control, sync_tests=False):
             args += ["--suite", "sync"] if sync_tests else ["--configuration=release_arm64",
                                                           "--buildNumber=" + str(build_number)]
             print("Free disk before Make.py (GiB)", shutil.disk_usage(tree).free // 2**30, flush=True)
-            run_redacted(args, tree, config)
+            try:
+                run_redacted(args, tree, config)
+            except RuntimeError:
+                if sync_tests:
+                    sync_diagnostics(tree)
+                raise
             if sync_tests:
                 return
             require(ipa.is_file(), "Fresh device IPA was not generated")

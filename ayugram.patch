@@ -1854,3 +1854,66 @@ diff --git a/submodules/BuildConfig/Sources/BuildConfig.m b/submodules/BuildConf
          
          _dataDict = [[NSMutableDictionary alloc] init];
          
+diff --git a/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreOutboxTests.swift b/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreOutboxTests.swift
+--- a/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreOutboxTests.swift
++++ b/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreOutboxTests.swift
+@@ -75,12 +75,22 @@
+         return peerId
+     }
+ 
+-    private func addAppLogEvents(_ count: Int) {
+-        self.fixture.transaction { transaction -> Void in
+-            for index in 0 ..< count {
+-                _internal_addAppLogEvent(transaction: transaction, time: Date().timeIntervalSince1970, type: "test.\(index)", data: .dictionary([:]))
+-            }
+-        }
++    private func addAppLogEvents(_ count: Int, context: AppLogEventContext) {
++        // Only the fixture's fake server receives these explicitly scoped events.
++        for index in 0 ..< count {
++            _internal_addAppLogEvent(postbox: self.fixture.postbox, type: "test.\(index)", context: context)
++        }
++        self.fixture.transaction { _ -> Void in }
++    }
++
++    func testUnscopedAppLogDoesNotReachTheOutbox() {
++        self.launchIdle()
++        XCTAssertFalse(AppLogEventCollection.allowsLegacyEvents)
++        self.fixture.transaction { transaction -> Void in
++            _internal_addAppLogEvent(transaction: transaction, time: Date().timeIntervalSince1970, type: "test.denied", data: .dictionary([:]))
++        }
++        XCTAssertEqual(self.queued(OperationLogTags.SynchronizeAppLogEvents), 0)
++        XCTAssertEqual(self.count(saveAppLog), 0)
+     }
+ 
+     // MARK: - Tests
+@@ -246,12 +256,14 @@
+     /// with 47 more the batch of 50 goes.
+     func testTheAppLogFlushesAtFiftyEntries() {
+         self.launchIdle()
++        let context = makeAppLogEventContext(postbox: self.fixture.postbox)
++        defer { context.invalidate() }
+         self.server.always(saveAppLog, { _ in .result(Api.Bool.boolTrue) })
+         self.startLoop(managedSynchronizeAppLogEventsOperations(postbox: self.fixture.postbox, network: self.network, stateManager: self.stateManager))
+-        self.addAppLogEvents(3)
++        self.addAppLogEvents(3, context: context)
+         XCTAssertFalse(self.server.waitForRequest(saveAppLog, count: 1, timeout: 2.0), "sent before its delay: \(self.server.requestNames)")
+ 
+-        self.addAppLogEvents(47)
++        self.addAppLogEvents(47, context: context)
+         XCTAssertTrue(self.server.waitForRequest(saveAppLog, count: 1, timeout: 5.0), "50 entries did not flush the app log")
+         self.fixture.eventually { self.queued(OperationLogTags.SynchronizeAppLogEvents) == 0 }
+         XCTAssertEqual(self.count(saveAppLog), 1, "not one batch: \(self.server.requestNames)")
+@@ -260,10 +272,12 @@
+     /// Fewer than 50 app log entries go after the 30 s delay.
+     func testTheAppLogFlushesAfterThirtySeconds() {
+         self.launchIdle()
++        let context = makeAppLogEventContext(postbox: self.fixture.postbox)
++        defer { context.invalidate() }
+         self.server.always(saveAppLog, { _ in .result(Api.Bool.boolTrue) })
+         self.startLoop(managedSynchronizeAppLogEventsOperations(postbox: self.fixture.postbox, network: self.network, stateManager: self.stateManager))
+         let start = CFAbsoluteTimeGetCurrent()
+-        self.addAppLogEvents(2)
++        self.addAppLogEvents(2, context: context)
+         XCTAssertTrue(self.server.waitForRequest(saveAppLog, count: 1, timeout: 40.0), "the app log was not sent after its delay")
+         let elapsed = CFAbsoluteTimeGetCurrent() - start
+         XCTAssertGreaterThanOrEqual(elapsed, 29.0, "sent before its 30 s delay")
