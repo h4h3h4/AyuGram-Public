@@ -1,0 +1,4365 @@
+{
+  "commit": "4334a025cfdfcbf10ed5d98d5f07914797e7c19f",
+  "time": "2026-12-17T18:15:19.082952+00:00",
+  "results": [
+    {
+      "kind": "gitlink",
+      "source": "build-system/bazel-rules/apple_support",
+      "query": {
+        "commit": "872de7149cfbcaaf854c7867e98b6d4798ba0d27"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "build-system/bazel-rules/rules_apple",
+      "query": {
+        "commit": "485016eb5b0948cc17307064e7977a6d68e94046"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "build-system/bazel-rules/rules_swift",
+      "query": {
+        "commit": "dd10a2497a691237eb9716586acee1a9c4fe3e59"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "build-system/bazel-rules/rules_xcodeproj",
+      "query": {
+        "commit": "f6a54168d19f917d0630e7d4efa8f2f9fa0ddc36"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "submodules/TgVoipWebrtc/tgcalls",
+      "query": {
+        "commit": "9437d612ae67620d25ae5cbd96c91ed0f831ed5a"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "submodules/tlottie/tlottie",
+      "query": {
+        "commit": "92df98dc209bc39b1e567ec74a8c86a0af5239de"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/dav1d/dav1d",
+      "query": {
+        "commit": "330e20672e85f9de1678dccd6957845898ef57a1"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/libvpx/libvpx",
+      "query": {
+        "commit": "83cecfe89e44e098c894674009aae53742143978"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/mtproto-engine",
+      "query": {
+        "commit": "39ca2bc4f531202babfa572d5012ff7b37075c48"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/td/td",
+      "query": {
+        "commit": "e894536b2f46caad93f997448d2daff9431b19dd"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/tinyasr/tinyasr",
+      "query": {
+        "commit": "58acbfdfd73e31523f4d9ec80b9aae3c0e582f49"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/tinylid/tinylid",
+      "query": {
+        "commit": "dc720ee2289ff0cbf5959a888294be1b928ac072"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/wallet-engine/wallet-engine",
+      "query": {
+        "commit": "88df18f89229e1dd6da624ada8fef66906211830"
+      },
+      "matches": []
+    },
+    {
+      "kind": "gitlink",
+      "source": "third-party/webrtc/webrtc",
+      "query": {
+        "commit": "f52456fd658c01de0551d23a44ebfffe0f35c128"
+      },
+      "matches": []
+    },
+    {
+      "kind": "build-go",
+      "source": "golang.org/x/crypto",
+      "query": {
+        "version": "0.17.0",
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/crypto"
+        }
+      },
+      "matches": [
+        "GHSA-45gg-vh54-h5m9",
+        "GHSA-5cgq-3rg8-m6cv",
+        "GHSA-78mq-xcr3-xm33",
+        "GHSA-89gr-r52h-f8rx",
+        "GHSA-9m57-25v3-79x9",
+        "GHSA-f5wc-c3c7-36mc",
+        "GHSA-f6x5-jh6r-wrfv",
+        "GHSA-hcg3-q754-cr77",
+        "GHSA-j5w8-q4qc-rx2x",
+        "GHSA-jppx-rxg9-jmrx",
+        "GHSA-q4h4-gmj2-qvw2",
+        "GHSA-qpw4-5x99-6vjp",
+        "GHSA-rm3j-f69w-wqmq",
+        "GHSA-v778-237x-gjrc",
+        "GHSA-vgwf-h737-ff37",
+        "GHSA-w879-237q-wc7r",
+        "GHSA-x527-x647-q7gg",
+        "GO-2024-3321",
+        "GO-2025-3487",
+        "GO-2025-4116",
+        "GO-2025-4134",
+        "GO-2025-4135",
+        "GO-2026-5005",
+        "GO-2026-5006",
+        "GO-2026-5013",
+        "GO-2026-5014",
+        "GO-2026-5015",
+        "GO-2026-5016",
+        "GO-2026-5017",
+        "GO-2026-5018",
+        "GO-2026-5019",
+        "GO-2026-5020",
+        "GO-2026-5021",
+        "GO-2026-5033",
+        "GO-2026-5932",
+        "GO-2026-6303",
+        "GO-2026-6354",
+        "GO-2026-6355"
+      ]
+    },
+    {
+      "kind": "build-go",
+      "source": "golang.org/x/net",
+      "query": {
+        "version": "0.17.0",
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/net"
+        }
+      },
+      "matches": [
+        "GHSA-4v7x-pqxf-cx7m",
+        "GHSA-5cv4-jp36-h3mw",
+        "GHSA-qxp5-gwg8-xv66",
+        "GHSA-vvgc-356p-c3xw",
+        "GO-2024-2687",
+        "GO-2024-3333",
+        "GO-2025-3503",
+        "GO-2025-3595",
+        "GO-2026-4440",
+        "GO-2026-4441",
+        "GO-2026-4918",
+        "GO-2026-5025",
+        "GO-2026-5026",
+        "GO-2026-5027",
+        "GO-2026-5028",
+        "GO-2026-5029",
+        "GO-2026-5030",
+        "GO-2026-5942",
+        "GO-2026-6603",
+        "GO-2026-6610",
+        "GO-2026-6611",
+        "GO-2026-6612",
+        "GO-2026-6617",
+        "GO-2026-6860",
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
+    },
+    {
+      "kind": "build-go",
+      "source": "golang.org/x/sys",
+      "query": {
+        "version": "0.15.0",
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/sys"
+        }
+      },
+      "matches": [
+        "GO-2026-5024"
+      ]
+    },
+    {
+      "kind": "build-go",
+      "source": "golang.org/x/term",
+      "query": {
+        "version": "0.15.0",
+        "package": {
+          "ecosystem": "Go",
+          "name": "golang.org/x/term"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock aead",
+      "query": {
+        "version": "0.5.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "aead"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock aes",
+      "query": {
+        "version": "0.8.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "aes"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock android_system_properties",
+      "query": {
+        "version": "0.1.6",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "android_system_properties"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock anyhow",
+      "query": {
+        "version": "1.0.102",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "anyhow"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0190"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock arrayvec",
+      "query": {
+        "version": "0.7.8",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "arrayvec"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock askama",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock askama_derive",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock askama_macros",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock askama_parser",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama_parser"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock async-trait",
+      "query": {
+        "version": "0.1.89",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "async-trait"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock autocfg",
+      "query": {
+        "version": "1.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "autocfg"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock base64",
+      "query": {
+        "version": "0.22.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "base64"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock base64ct",
+      "query": {
+        "version": "1.8.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "base64ct"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock basic-toml",
+      "query": {
+        "version": "0.1.10",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "basic-toml"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0374"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock bitflags",
+      "query": {
+        "version": "2.13.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bitflags"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock bitstream-io",
+      "query": {
+        "version": "4.10.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bitstream-io"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock bitvec",
+      "query": {
+        "version": "1.1.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bitvec"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock block-buffer",
+      "query": {
+        "version": "0.10.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "block-buffer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock bnum",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bnum"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock bumpalo",
+      "query": {
+        "version": "3.20.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bumpalo"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock bytes",
+      "query": {
+        "version": "1.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bytes"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock camino",
+      "query": {
+        "version": "1.2.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "camino"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock cargo-platform",
+      "query": {
+        "version": "0.3.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cargo-platform"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock cargo_metadata",
+      "query": {
+        "version": "0.23.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cargo_metadata"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock cc",
+      "query": {
+        "version": "1.4.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock cfg-if",
+      "query": {
+        "version": "1.0.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cfg-if"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock chrono",
+      "query": {
+        "version": "0.4.45",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "chrono"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0543"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock cipher",
+      "query": {
+        "version": "0.4.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cipher"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock const-oid",
+      "query": {
+        "version": "0.9.6",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "const-oid"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock convert_case",
+      "query": {
+        "version": "0.11.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "convert_case"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock core-foundation-sys",
+      "query": {
+        "version": "0.8.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "core-foundation-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock cpufeatures",
+      "query": {
+        "version": "0.2.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cpufeatures"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock crc",
+      "query": {
+        "version": "3.4.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock crc-catalog",
+      "query": {
+        "version": "2.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crc-catalog"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock crypto-common",
+      "query": {
+        "version": "0.1.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crypto-common"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock crypto_box",
+      "query": {
+        "version": "0.9.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crypto_box"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock crypto_secretbox",
+      "query": {
+        "version": "0.1.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crypto_secretbox"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock curve25519-dalek",
+      "query": {
+        "version": "4.1.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "curve25519-dalek"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0620"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock curve25519-dalek-derive",
+      "query": {
+        "version": "0.1.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "curve25519-dalek-derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock deluxe",
+      "query": {
+        "version": "0.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "deluxe"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock deluxe-core",
+      "query": {
+        "version": "0.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "deluxe-core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock deluxe-macros",
+      "query": {
+        "version": "0.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "deluxe-macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock der",
+      "query": {
+        "version": "0.7.10",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "der"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock digest",
+      "query": {
+        "version": "0.10.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "digest"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock displaydoc",
+      "query": {
+        "version": "0.2.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "displaydoc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock ed25519",
+      "query": {
+        "version": "2.2.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ed25519"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock ed25519-dalek",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ed25519-dalek"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock equivalent",
+      "query": {
+        "version": "1.0.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "equivalent"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock errno",
+      "query": {
+        "version": "0.3.14",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "errno"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock fastnum",
+      "query": {
+        "version": "0.7.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "fastnum"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock fastrand",
+      "query": {
+        "version": "2.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "fastrand"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock fiat-crypto",
+      "query": {
+        "version": "0.2.9",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "fiat-crypto"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock find-msvc-tools",
+      "query": {
+        "version": "0.1.10",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "find-msvc-tools"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock form_urlencoded",
+      "query": {
+        "version": "1.2.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "form_urlencoded"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock fs-err",
+      "query": {
+        "version": "3.3.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "fs-err"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock funty",
+      "query": {
+        "version": "2.0.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "funty"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures",
+      "query": {
+        "version": "0.3.31",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-channel",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-channel"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-core",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-executor",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-executor"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-io",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-io"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-macro",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-macro"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-sink",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-sink"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-task",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-task"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock futures-util",
+      "query": {
+        "version": "0.3.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "futures-util"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock generic-array",
+      "query": {
+        "version": "0.14.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "generic-array"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock getrandom",
+      "query": {
+        "version": "0.2.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "getrandom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock getrandom",
+      "query": {
+        "version": "0.3.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "getrandom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock getrandom",
+      "query": {
+        "version": "0.4.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "getrandom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock glob",
+      "query": {
+        "version": "0.3.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "glob"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock goblin",
+      "query": {
+        "version": "0.8.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "goblin"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock hashbrown",
+      "query": {
+        "version": "0.17.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hashbrown"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock heck",
+      "query": {
+        "version": "0.4.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "heck"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock heck",
+      "query": {
+        "version": "0.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "heck"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock hex",
+      "query": {
+        "version": "0.4.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hex"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock hmac",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hmac"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock iana-time-zone",
+      "query": {
+        "version": "0.1.65",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "iana-time-zone"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock iana-time-zone-haiku",
+      "query": {
+        "version": "0.1.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "iana-time-zone-haiku"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_collections",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_collections"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_locale_core",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_locale_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_normalizer",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_normalizer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_normalizer_data",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_normalizer_data"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_properties",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_properties"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_properties_data",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_properties_data"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock icu_provider",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "icu_provider"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock idna",
+      "query": {
+        "version": "1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "idna"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock idna_adapter",
+      "query": {
+        "version": "1.2.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "idna_adapter"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock if_chain",
+      "query": {
+        "version": "1.0.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "if_chain"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock indexmap",
+      "query": {
+        "version": "2.14.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "indexmap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock inout",
+      "query": {
+        "version": "0.1.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "inout"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock itoa",
+      "query": {
+        "version": "1.0.18",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "itoa"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock js-sys",
+      "query": {
+        "version": "0.3.104",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "js-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock libc",
+      "query": {
+        "version": "0.2.189",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "libc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock libm",
+      "query": {
+        "version": "0.2.16",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "libm"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock linux-raw-sys",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "linux-raw-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock litemap",
+      "query": {
+        "version": "0.8.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "litemap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock lock_api",
+      "query": {
+        "version": "0.4.14",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lock_api"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock log",
+      "query": {
+        "version": "0.4.33",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "log"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock memchr",
+      "query": {
+        "version": "2.8.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "memchr"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock minimal-lexical",
+      "query": {
+        "version": "0.2.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "minimal-lexical"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock no_std_io2",
+      "query": {
+        "version": "0.9.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "no_std_io2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock nom",
+      "query": {
+        "version": "7.1.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "nom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock num-bigint",
+      "query": {
+        "version": "0.4.8",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "num-bigint"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock num-integer",
+      "query": {
+        "version": "0.1.47",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "num-integer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock num-traits",
+      "query": {
+        "version": "0.2.19",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "num-traits"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock once_cell",
+      "query": {
+        "version": "1.21.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "once_cell"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock opaque-debug",
+      "query": {
+        "version": "0.3.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "opaque-debug"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock ordered-float",
+      "query": {
+        "version": "2.10.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ordered-float"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock parking_lot",
+      "query": {
+        "version": "0.12.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "parking_lot"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock parking_lot_core",
+      "query": {
+        "version": "0.9.12",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "parking_lot_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock password-hash",
+      "query": {
+        "version": "0.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "password-hash"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock pbkdf2",
+      "query": {
+        "version": "0.12.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "pbkdf2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock percent-encoding",
+      "query": {
+        "version": "2.3.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "percent-encoding"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock pin-project-lite",
+      "query": {
+        "version": "0.2.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "pin-project-lite"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock pkcs8",
+      "query": {
+        "version": "0.10.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "pkcs8"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock plain",
+      "query": {
+        "version": "0.2.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "plain"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock poly1305",
+      "query": {
+        "version": "0.8.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "poly1305"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock potential_utf",
+      "query": {
+        "version": "0.1.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "potential_utf"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock proc-macro-crate",
+      "query": {
+        "version": "1.3.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "proc-macro-crate"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock proc-macro-crate",
+      "query": {
+        "version": "3.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "proc-macro-crate"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock proc-macro2",
+      "query": {
+        "version": "1.0.107",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "proc-macro2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock quote",
+      "query": {
+        "version": "1.0.47",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "quote"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock r-efi",
+      "query": {
+        "version": "5.3.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "r-efi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock r-efi",
+      "query": {
+        "version": "6.0.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "r-efi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock radium",
+      "query": {
+        "version": "0.7.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "radium"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock rand_core",
+      "query": {
+        "version": "0.6.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rand_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock redox_syscall",
+      "query": {
+        "version": "0.5.18",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "redox_syscall"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock rustc-hash",
+      "query": {
+        "version": "2.1.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rustc-hash"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock rustc_version",
+      "query": {
+        "version": "0.4.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rustc_version"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock rustix",
+      "query": {
+        "version": "1.1.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rustix"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0486"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock rustversion",
+      "query": {
+        "version": "1.0.23",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rustversion"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock salsa20",
+      "query": {
+        "version": "0.10.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "salsa20"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock scopeguard",
+      "query": {
+        "version": "1.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "scopeguard"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock scroll",
+      "query": {
+        "version": "0.12.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "scroll"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock scroll_derive",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "scroll_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock semver",
+      "query": {
+        "version": "1.0.28",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "semver"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde",
+      "query": {
+        "version": "1.0.229",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde-aux",
+      "query": {
+        "version": "4.7.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde-aux"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde-value",
+      "query": {
+        "version": "0.7.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde-value"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde_core",
+      "query": {
+        "version": "1.0.229",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde_derive",
+      "query": {
+        "version": "1.0.229",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde_json",
+      "query": {
+        "version": "1.0.151",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_json"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock serde_spanned",
+      "query": {
+        "version": "1.1.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_spanned"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock sha2",
+      "query": {
+        "version": "0.10.9",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "sha2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock shlex",
+      "query": {
+        "version": "2.0.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "shlex"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock signature",
+      "query": {
+        "version": "2.2.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "signature"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock siphasher",
+      "query": {
+        "version": "1.0.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "siphasher"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock slab",
+      "query": {
+        "version": "0.4.12",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "slab"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock smallvec",
+      "query": {
+        "version": "1.15.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "smallvec"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock smawk",
+      "query": {
+        "version": "0.3.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "smawk"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock spki",
+      "query": {
+        "version": "0.7.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "spki"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock stable_deref_trait",
+      "query": {
+        "version": "1.2.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "stable_deref_trait"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock static_assertions",
+      "query": {
+        "version": "1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "static_assertions"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock strsim",
+      "query": {
+        "version": "0.10.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "strsim"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock subtle",
+      "query": {
+        "version": "2.6.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "subtle"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock syn",
+      "query": {
+        "version": "2.0.119",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "syn"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock syn",
+      "query": {
+        "version": "3.0.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "syn"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock synstructure",
+      "query": {
+        "version": "0.13.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "synstructure"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock tap",
+      "query": {
+        "version": "1.0.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "tap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock tempfile",
+      "query": {
+        "version": "3.27.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "tempfile"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock textwrap",
+      "query": {
+        "version": "0.16.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "textwrap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock thiserror",
+      "query": {
+        "version": "2.0.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "thiserror"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock thiserror-impl",
+      "query": {
+        "version": "2.0.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "thiserror-impl"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock tinystr",
+      "query": {
+        "version": "0.8.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "tinystr"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml",
+      "query": {
+        "version": "1.1.4+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml_datetime",
+      "query": {
+        "version": "0.6.11",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_datetime"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml_datetime",
+      "query": {
+        "version": "1.1.1+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_datetime"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml_edit",
+      "query": {
+        "version": "0.19.15",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_edit"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml_edit",
+      "query": {
+        "version": "0.25.13+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_edit"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml_parser",
+      "query": {
+        "version": "1.1.3+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_parser"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock toml_writer",
+      "query": {
+        "version": "1.1.2+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_writer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock ton_core",
+      "query": {
+        "version": "0.1.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ton_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock ton_macros",
+      "query": {
+        "version": "0.1.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ton_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock typenum",
+      "query": {
+        "version": "1.20.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "typenum"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock unicode-ident",
+      "query": {
+        "version": "1.0.24",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "unicode-ident"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock unicode-segmentation",
+      "query": {
+        "version": "1.13.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "unicode-segmentation"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_bindgen",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_bindgen"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_core",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_internal_macros",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_internal_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_macros",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_meta",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_meta"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_pipeline",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_pipeline"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock uniffi_udl",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_udl"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock universal-hash",
+      "query": {
+        "version": "0.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "universal-hash"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock url",
+      "query": {
+        "version": "2.5.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "url"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0592"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock utf8_iter",
+      "query": {
+        "version": "1.0.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "utf8_iter"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock version_check",
+      "query": {
+        "version": "0.9.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "version_check"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wasi",
+      "query": {
+        "version": "0.11.1+wasi-snapshot-preview1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wasip2",
+      "query": {
+        "version": "1.0.4+wasi-0.2.12",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasip2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wasm-bindgen",
+      "query": {
+        "version": "0.2.127",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasm-bindgen"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wasm-bindgen-macro",
+      "query": {
+        "version": "0.2.127",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasm-bindgen-macro"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wasm-bindgen-macro-support",
+      "query": {
+        "version": "0.2.127",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasm-bindgen-macro-support"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wasm-bindgen-shared",
+      "query": {
+        "version": "0.2.127",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasm-bindgen-shared"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock weedle2",
+      "query": {
+        "version": "5.0.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "weedle2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-core",
+      "query": {
+        "version": "0.62.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-implement",
+      "query": {
+        "version": "0.60.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-implement"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-interface",
+      "query": {
+        "version": "0.59.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-interface"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-link",
+      "query": {
+        "version": "0.2.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-link"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-result",
+      "query": {
+        "version": "0.4.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-result"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-strings",
+      "query": {
+        "version": "0.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-strings"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock windows-sys",
+      "query": {
+        "version": "0.61.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock winnow",
+      "query": {
+        "version": "0.5.40",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "winnow"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock winnow",
+      "query": {
+        "version": "1.0.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "winnow"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wit-bindgen",
+      "query": {
+        "version": "0.57.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wit-bindgen"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock writeable",
+      "query": {
+        "version": "0.6.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "writeable"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock wyz",
+      "query": {
+        "version": "0.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wyz"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock yoke",
+      "query": {
+        "version": "0.8.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "yoke"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock yoke-derive",
+      "query": {
+        "version": "0.8.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "yoke-derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zerofrom",
+      "query": {
+        "version": "0.1.8",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zerofrom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zerofrom-derive",
+      "query": {
+        "version": "0.1.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zerofrom-derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zeroize",
+      "query": {
+        "version": "1.9.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zeroize"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zeroize_derive",
+      "query": {
+        "version": "1.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zeroize_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zerotrie",
+      "query": {
+        "version": "0.2.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zerotrie"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zerovec",
+      "query": {
+        "version": "0.11.6",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zerovec"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zerovec-derive",
+      "query": {
+        "version": "0.11.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zerovec-derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Cargo.Bazel.lock zmij",
+      "query": {
+        "version": "1.0.23",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zmij"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock anstyle",
+      "query": {
+        "version": "1.0.14",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "anstyle"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock anyhow",
+      "query": {
+        "version": "1.0.102",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "anyhow"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0190"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock askama",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock askama_derive",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock askama_macros",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock askama_parser",
+      "query": {
+        "version": "0.16.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "askama_parser"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock autocfg",
+      "query": {
+        "version": "1.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "autocfg"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock basic-toml",
+      "query": {
+        "version": "0.1.10",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "basic-toml"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0374"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock bitflags",
+      "query": {
+        "version": "2.13.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bitflags"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock bytes",
+      "query": {
+        "version": "1.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "bytes"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock camino",
+      "query": {
+        "version": "1.2.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "camino"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock cargo-platform",
+      "query": {
+        "version": "0.3.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cargo-platform"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock cargo_metadata",
+      "query": {
+        "version": "0.23.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cargo_metadata"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock cfg-if",
+      "query": {
+        "version": "1.0.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cfg-if"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock clap",
+      "query": {
+        "version": "4.6.6",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "clap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock clap_builder",
+      "query": {
+        "version": "4.6.6",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "clap_builder"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock clap_derive",
+      "query": {
+        "version": "4.6.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "clap_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock clap_lex",
+      "query": {
+        "version": "1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "clap_lex"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock equivalent",
+      "query": {
+        "version": "1.0.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "equivalent"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock errno",
+      "query": {
+        "version": "0.3.14",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "errno"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock fastrand",
+      "query": {
+        "version": "2.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "fastrand"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock fs-err",
+      "query": {
+        "version": "3.3.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "fs-err"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock getrandom",
+      "query": {
+        "version": "0.4.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "getrandom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock glob",
+      "query": {
+        "version": "0.3.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "glob"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock goblin",
+      "query": {
+        "version": "0.8.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "goblin"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock hashbrown",
+      "query": {
+        "version": "0.17.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hashbrown"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock heck",
+      "query": {
+        "version": "0.5.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "heck"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock indexmap",
+      "query": {
+        "version": "2.14.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "indexmap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock itoa",
+      "query": {
+        "version": "1.0.18",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "itoa"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock libc",
+      "query": {
+        "version": "0.2.189",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "libc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock linux-raw-sys",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "linux-raw-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock log",
+      "query": {
+        "version": "0.4.33",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "log"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock memchr",
+      "query": {
+        "version": "2.8.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "memchr"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock minimal-lexical",
+      "query": {
+        "version": "0.2.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "minimal-lexical"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock nom",
+      "query": {
+        "version": "7.1.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "nom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock once_cell",
+      "query": {
+        "version": "1.21.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "once_cell"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock percent-encoding",
+      "query": {
+        "version": "2.3.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "percent-encoding"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock plain",
+      "query": {
+        "version": "0.2.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "plain"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock proc-macro2",
+      "query": {
+        "version": "1.0.107",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "proc-macro2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock quote",
+      "query": {
+        "version": "1.0.47",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "quote"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock r-efi",
+      "query": {
+        "version": "6.0.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "r-efi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock rustc-hash",
+      "query": {
+        "version": "2.1.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rustc-hash"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock rustix",
+      "query": {
+        "version": "1.1.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "rustix"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0486"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock scroll",
+      "query": {
+        "version": "0.12.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "scroll"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock scroll_derive",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "scroll_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock semver",
+      "query": {
+        "version": "1.0.28",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "semver"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock serde",
+      "query": {
+        "version": "1.0.229",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock serde_core",
+      "query": {
+        "version": "1.0.229",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock serde_derive",
+      "query": {
+        "version": "1.0.229",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_derive"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock serde_json",
+      "query": {
+        "version": "1.0.151",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_json"
+        }
+      },
+      "matches": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock serde_spanned",
+      "query": {
+        "version": "1.1.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_spanned"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock siphasher",
+      "query": {
+        "version": "1.0.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "siphasher"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock smawk",
+      "query": {
+        "version": "0.3.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "smawk"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock static_assertions",
+      "query": {
+        "version": "1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "static_assertions"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock strsim",
+      "query": {
+        "version": "0.11.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "strsim"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock syn",
+      "query": {
+        "version": "2.0.119",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "syn"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock syn",
+      "query": {
+        "version": "3.0.3",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "syn"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock tempfile",
+      "query": {
+        "version": "3.27.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "tempfile"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock textwrap",
+      "query": {
+        "version": "0.16.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "textwrap"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock thiserror",
+      "query": {
+        "version": "2.0.20",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "thiserror"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock thiserror-impl",
+      "query": {
+        "version": "2.0.20",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "thiserror-impl"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock toml",
+      "query": {
+        "version": "1.1.4+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock toml_datetime",
+      "query": {
+        "version": "1.1.1+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_datetime"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock toml_parser",
+      "query": {
+        "version": "1.1.3+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_parser"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock toml_writer",
+      "query": {
+        "version": "1.1.2+spec-1.1.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "toml_writer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock unicode-ident",
+      "query": {
+        "version": "1.0.24",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "unicode-ident"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_bindgen",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_bindgen"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_core",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_core"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_internal_macros",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_internal_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_macros",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_macros"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_meta",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_meta"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_pipeline",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_pipeline"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock uniffi_udl",
+      "query": {
+        "version": "0.32.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "uniffi_udl"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock weedle2",
+      "query": {
+        "version": "5.0.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "weedle2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock windows-link",
+      "query": {
+        "version": "0.2.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-link"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock windows-sys",
+      "query": {
+        "version": "0.61.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock winnow",
+      "query": {
+        "version": "1.0.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "winnow"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/wallet-engine/Bindgen.Cargo.Bazel.lock zmij",
+      "query": {
+        "version": "1.0.23",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zmij"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock adler2",
+      "query": {
+        "version": "2.0.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "adler2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock aes",
+      "query": {
+        "version": "0.8.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "aes"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock autocfg",
+      "query": {
+        "version": "1.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "autocfg"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock base64",
+      "query": {
+        "version": "0.22.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "base64"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock block-buffer",
+      "query": {
+        "version": "0.10.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "block-buffer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock cc",
+      "query": {
+        "version": "1.5.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock cfg-if",
+      "query": {
+        "version": "1.0.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cfg-if"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock cipher",
+      "query": {
+        "version": "0.4.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cipher"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock cpufeatures",
+      "query": {
+        "version": "0.2.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cpufeatures"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock crc32fast",
+      "query": {
+        "version": "1.5.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crc32fast"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock crypto-common",
+      "query": {
+        "version": "0.1.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "crypto-common"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock digest",
+      "query": {
+        "version": "0.10.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "digest"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock find-msvc-tools",
+      "query": {
+        "version": "0.1.14",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "find-msvc-tools"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock flate2",
+      "query": {
+        "version": "1.1.10",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "flate2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock generic-array",
+      "query": {
+        "version": "0.14.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "generic-array"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock getrandom",
+      "query": {
+        "version": "0.3.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "getrandom"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock hmac",
+      "query": {
+        "version": "0.12.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hmac"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock inout",
+      "query": {
+        "version": "0.1.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "inout"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock libc",
+      "query": {
+        "version": "0.2.189",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "libc"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock log",
+      "query": {
+        "version": "0.4.34",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "log"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock miniz_oxide",
+      "query": {
+        "version": "0.9.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "miniz_oxide"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock mio",
+      "query": {
+        "version": "1.2.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "mio"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock num-bigint",
+      "query": {
+        "version": "0.4.8",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "num-bigint"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock num-integer",
+      "query": {
+        "version": "0.1.47",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "num-integer"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock num-traits",
+      "query": {
+        "version": "0.2.19",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "num-traits"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock proc-macro2",
+      "query": {
+        "version": "1.0.107",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "proc-macro2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock quote",
+      "query": {
+        "version": "1.0.47",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "quote"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock r-efi",
+      "query": {
+        "version": "5.3.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "r-efi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock sha1",
+      "query": {
+        "version": "0.10.7",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "sha1"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock sha2",
+      "query": {
+        "version": "0.10.9",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "sha2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock sha2-asm",
+      "query": {
+        "version": "0.6.4",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "sha2-asm"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock shlex",
+      "query": {
+        "version": "2.0.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "shlex"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock simd-adler32",
+      "query": {
+        "version": "0.3.10",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "simd-adler32"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock subtle",
+      "query": {
+        "version": "2.6.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "subtle"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock syn",
+      "query": {
+        "version": "2.0.119",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "syn"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock thiserror",
+      "query": {
+        "version": "2.0.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "thiserror"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock thiserror-impl",
+      "query": {
+        "version": "2.0.17",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "thiserror-impl"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock typenum",
+      "query": {
+        "version": "1.20.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "typenum"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock unicode-ident",
+      "query": {
+        "version": "1.0.26",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "unicode-ident"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock version_check",
+      "query": {
+        "version": "0.9.5",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "version_check"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock wasi",
+      "query": {
+        "version": "0.11.1+wasi-snapshot-preview1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasi"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock wasip2",
+      "query": {
+        "version": "1.0.4+wasi-0.2.12",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wasip2"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock windows-link",
+      "query": {
+        "version": "0.2.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-link"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock windows-sys",
+      "query": {
+        "version": "0.61.2",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "windows-sys"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock wit-bindgen",
+      "query": {
+        "version": "0.57.1",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "wit-bindgen"
+        }
+      },
+      "matches": []
+    },
+    {
+      "kind": "cargo",
+      "source": "third-party/mtproto-engine/Cargo.Bazel.lock zeroize",
+      "query": {
+        "version": "1.9.0",
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zeroize"
+        }
+      },
+      "matches": []
+    }
+  ]
+}

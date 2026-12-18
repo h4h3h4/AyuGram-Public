@@ -1,0 +1,26 @@
+{
+  "commit": "4334a025cfdfcbf10ed5d98d5f07914797e7c19f",
+  "versions": {
+    "app": "13.5",
+    "xcode": "27.1",
+    "deploy_xcode": "27.1",
+    "bazel": "9.2.0:dd466352a3e4d3581b8898740ee1ff208866ccbe25f8d367c5dcb950219587e6",
+    "macos": "27"
+  },
+  "submodules": {
+    "build-system/bazel-rules/apple_support": "872de7149cfbcaaf854c7867e98b6d4798ba0d27",
+    "build-system/bazel-rules/rules_apple": "485016eb5b0948cc17307064e7977a6d68e94046",
+    "build-system/bazel-rules/rules_swift": "dd10a2497a691237eb9716586acee1a9c4fe3e59",
+    "build-system/bazel-rules/rules_xcodeproj": "f6a54168d19f917d0630e7d4efa8f2f9fa0ddc36",
+    "submodules/TgVoipWebrtc/tgcalls": "9437d612ae67620d25ae5cbd96c91ed0f831ed5a",
+    "submodules/tlottie/tlottie": "92df98dc209bc39b1e567ec74a8c86a0af5239de",
+    "third-party/dav1d/dav1d": "330e20672e85f9de1678dccd6957845898ef57a1",
+    "third-party/libvpx/libvpx": "83cecfe89e44e098c894674009aae53742143978",
+    "third-party/mtproto-engine": "39ca2bc4f531202babfa572d5012ff7b37075c48",
+    "third-party/td/td": "e894536b2f46caad93f997448d2daff9431b19dd",
+    "third-party/tinyasr/tinyasr": "58acbfdfd73e31523f4d9ec80b9aae3c0e582f49",
+    "third-party/tinylid/tinylid": "dc720ee2289ff0cbf5959a888294be1b928ac072",
+    "third-party/wallet-engine/wallet-engine": "88df18f89229e1dd6da624ada8fef66906211830",
+    "third-party/webrtc/webrtc": "f52456fd658c01de0551d23a44ebfffe0f35c128"
+  }
+}

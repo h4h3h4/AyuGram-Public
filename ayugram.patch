@@ -1,0 +1,1856 @@
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 89cd3f36..aa8f0d0a 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -114,14 +114,14 @@ wallet_engine_crates.spec(package = "parking_lot", repositories = ["wallet_engin
+ wallet_engine_crates.spec(package = "pbkdf2", features = ["simple"], repositories = ["wallet_engine_crates"], version = "=0.12.2")
+ wallet_engine_crates.spec(package = "serde", features = ["derive"], repositories = ["wallet_engine_crates"], version = "=1.0.229")
+ wallet_engine_crates.spec(package = "serde-aux", repositories = ["wallet_engine_crates"], version = "4")
+-wallet_engine_crates.spec(package = "serde_json", repositories = ["wallet_engine_crates"], version = "=1.0.151")
++wallet_engine_crates.spec(package = "serde_json", repositories = ["wallet_engine_crates"], version = "=1.0.157")
+ wallet_engine_crates.spec(package = "sha2", repositories = ["wallet_engine_crates"], version = "=0.10.9")
+ wallet_engine_crates.spec(package = "subtle", repositories = ["wallet_engine_crates"], version = "=2.6.1")
+ wallet_engine_crates.spec(package = "thiserror", repositories = ["wallet_engine_crates"], version = "=2.0.17")
+ wallet_engine_crates.spec(package = "ton_core", features = ["serde"], repositories = ["wallet_engine_crates"], version = "=0.1.4")
+ wallet_engine_crates.spec(package = "ton_macros", repositories = ["wallet_engine_crates"], version = "0.1")
+ wallet_engine_crates.spec(package = "uniffi", repositories = ["wallet_engine_crates"], version = "=0.32.0")
+-wallet_engine_crates.spec(package = "url", repositories = ["wallet_engine_crates"], version = "=2.5.7")
++wallet_engine_crates.spec(package = "url", features = ["serde"], repositories = ["wallet_engine_crates"], version = "=2.5.9")
+ wallet_engine_crates.spec(package = "zeroize", features = ["derive"], repositories = ["wallet_engine_crates"], version = "=1.9.0")
+ wallet_engine_crates.from_specs(
+     name = "wallet_engine_crates",
+@@ -134,7 +134,7 @@ wallet_engine_crates.from_specs(
+         "x86_64-apple-ios",
+     ],
+ )
+-wallet_engine_crates.spec(package = "anyhow", repositories = ["wallet_engine_bindgen_crates"], version = "=1.0.102")
++wallet_engine_crates.spec(package = "anyhow", repositories = ["wallet_engine_bindgen_crates"], version = "=1.0.103")
+ wallet_engine_crates.spec(package = "uniffi", features = ["cli"], repositories = ["wallet_engine_bindgen_crates"], version = "=0.32.0")
+ wallet_engine_crates.from_specs(
+     name = "wallet_engine_bindgen_crates",
+diff --git a/Telegram/BUILD b/Telegram/BUILD
+index 50927814..b636392e 100644
+--- a/Telegram/BUILD
++++ b/Telegram/BUILD
+@@ -592,7 +592,6 @@ plist_fragment(
+     extension = "entitlements",
+     template = "".join([
+         aps_fragment,
+-        app_groups_fragment,
+         siri_fragment,
+         associated_domains_fragment,
+         icloud_fragment,
+@@ -1803,11 +1802,11 @@ plist_fragment(
+     <key>CFBundleDevelopmentRegion</key>
+     <string>en</string>
+     <key>CFBundleDisplayName</key>
+-    <string>Telegram</string>
++    <string>AyuGram</string>
+     <key>CFBundleIdentifier</key>
+     <string>{telegram_bundle_id}</string>
+     <key>CFBundleName</key>
+-    <string>Telegram</string>
++    <string>AyuGram</string>
+     <key>CFBundlePackageType</key>
+     <string>APPL</string>
+     <key>CFBundleSignature</key>
+@@ -2050,9 +2049,7 @@ ios_application(
+         ":UrlTypesInfoPlist",
+     ],
+     app_icons = [ ":{}_icon".format(name) for name in composer_icon_folders ],
+-    alternate_icons = [
+-        ":{}".format(name) for name in alternate_icon_folders
+-    ],
++    alternate_icons = [],
+     resources = [
+         ":LaunchScreen",
+         #":DefaultAppIcon",
+diff --git a/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings
+index 174276a9..3457f5e9 100644
+--- a/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings
++++ b/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings
+@@ -1,5 +1,5 @@
+ /* Localized versions of Info.plist keys */
+-"CFBundleDisplayName" = "تيليجرام";
++"CFBundleDisplayName" = "AyuGram";
+ "NSContactsUsageDescription" = "سيقوم تيليجرام برفع جهات الاتصال الخاصة بك باستمرار إلى خوادم التخزين السحابية ذات التشفير العالي لتتمكن من التواصل مع أصدقائك من خلال جميع أجهزتك.";
+ "NSLocationWhenInUseUsageDescription" = "عندما ترغب في مشاركة مكانك مع أصدقائك، تيليجرام يحتاج لصلاحيات لعرض الخريطة لهم.";
+ "NSLocationAlwaysAndWhenInUseUsageDescription" = "عندما تختار أن تشارك مكانك بشكل حي مع أصدقائك في المحادثة، يحتاج تيليجرام إلى الوصول لموقعك في الخلفية حتى بعد إغلاق تيليجرام خلال فترة المشاركة.";
+diff --git a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
+index b692e0af..7ca7e97e 100644
+--- a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
++++ b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
+@@ -1,5 +1,5 @@
+ /* Localized versions of Info.plist keys */
+-"CFBundleDisplayName" = "텔레그램";
++"CFBundleDisplayName" = "AyuGram";
+ "NSContactsUsageDescription" = "Telegram will continuously upload your contacts to its heavily encrypted cloud servers to let you connect with your friends across all your devices.";
+ "NSLocationWhenInUseUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다.";
+ "NSLocationAlwaysUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다. 애플워치에 위치 전송을 위해서도 필요합니다.";
+diff --git a/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryController.swift b/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryController.swift
+index 2ef39b63..0d996b30 100644
+--- a/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryController.swift
++++ b/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryController.swift
+@@ -131,7 +131,8 @@ final class BotCheckoutNativeCardEntryController: ViewController {
+                 self.controllerNode.animateIn()
+             }
+             
+-            self.controllerNode.activate()
++            self.controllerNode.view.isUserInteractionEnabled = false
++            self.controllerNode.verify()
+         }
+     }
+     
+diff --git a/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryControllerNode.swift b/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryControllerNode.swift
+index 3eb032d6..fa85aa26 100644
+--- a/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryControllerNode.swift
++++ b/submodules/BotPaymentsUI/Sources/BotCheckoutNativeCardEntryControllerNode.swift
+@@ -257,168 +257,10 @@ final class BotCheckoutNativeCardEntryControllerNode: ViewControllerTracingNode,
+     }
+     
+     func verify() {
+-        guard let cardData = self.currentCardData else {
+-            return
+-        }
+-
+-        switch self.provider {
+-        case let .stripe(_, publishableKey):
+-            let configuration = STPPaymentConfiguration.shared().copy() as! STPPaymentConfiguration
+-            configuration.smsAutofillDisabled = true
+-            configuration.publishableKey = publishableKey
+-            configuration.appleMerchantIdentifier = "merchant.ph.telegra.Telegraph"
+-
+-            let apiClient = STPAPIClient(configuration: configuration)
+-
+-            let card = STPCardParams()
+-            card.number = cardData.number
+-            card.cvc = cardData.code
+-            card.expYear = cardData.year
+-            card.expMonth = cardData.month
+-            card.name = self.cardholderItem?.text
+-            card.addressCountry = self.currentCountryIso2
+-            card.addressZip = self.zipCodeItem?.text
+-
+-            let createToken: Signal<STPToken, Error> = Signal { subscriber in
+-                apiClient.createToken(withCard: card, completion: { token, error in
+-                    if let error = error {
+-                        subscriber.putError(error)
+-                    } else if let token = token {
+-                        subscriber.putNext(token)
+-                        subscriber.putCompletion()
+-                    }
+-                })
+-
+-                return ActionDisposable {
+-                    let _ = apiClient.publishableKey
+-                }
+-            }
+-
+-            self.isVerifying = true
+-            self.verifyDisposable.set((createToken |> deliverOnMainQueue).start(next: { [weak self] token in
+-                if let strongSelf = self, let card = token.card {
+-                    let last4 = card.last4()
+-                    let brand = STPAPIClient.string(with: card.brand)
+-                    strongSelf.completion(.webToken(BotCheckoutPaymentWebToken(title: "\(brand)*\(last4)", data: "{\"type\": \"card\", \"id\": \"\(token.tokenId)\"}", saveOnServer: strongSelf.saveInfoItem.isOn)))
+-                }
+-            }, error: { [weak self] error in
+-                if let strongSelf = self {
+-                    strongSelf.isVerifying = false
+-                    strongSelf.updateDone()
+-                }
+-            }))
+-
+-            self.updateDone()
+-        case let .smartglobal(isTesting, publicToken, customTokenizeUrl):
+-            let url: String
+-            if let customTokenizeUrl {
+-                url = customTokenizeUrl
+-            } else if isTesting {
+-                url = "https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card"
+-            } else {
+-                url = "https://tgb.smart-glocal.com/cds/v1/tokenize/card"
+-            }
+-
+-            let jsonPayload: [String: Any] = [
+-                "card": [
+-                    "number": cardData.number,
+-                    "expiration_month": String(format: "%02d", cardData.month),
+-                    "expiration_year": String(format: "%02d", cardData.year),
+-                    "security_code": "\(cardData.code)"
+-                ] as [String: Any]
+-            ]
+-
+-            guard let parsedUrl = URL(string: url) else {
+-                return
+-            }
+-
+-            var request = URLRequest(url: parsedUrl)
+-            request.httpMethod = "POST"
+-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+-            request.setValue(publicToken, forHTTPHeaderField: "X-PUBLIC-TOKEN")
+-            guard let requestBody = try? JSONSerialization.data(withJSONObject: jsonPayload, options: []) else {
+-                return
+-            }
+-            request.httpBody = requestBody
+-
+-            let session = URLSession.shared
+-            let dataTask = session.dataTask(with: request, completionHandler: { [weak self] data, response, error in
+-                Queue.mainQueue().async {
+-                    guard let strongSelf = self else {
+-                        return
+-                    }
+-
+-                    enum ReponseError: Error {
+-                        case generic
+-                    }
+-
+-                    do {
+-                        guard let data = data else {
+-                            throw ReponseError.generic
+-                        }
+-
+-                        let jsonRaw = try JSONSerialization.jsonObject(with: data, options: [])
+-                        guard let json = jsonRaw as? [String: Any] else {
+-                            throw ReponseError.generic
+-                        }
+-                        guard let resultData = json["data"] as? [String: Any] else {
+-                            throw ReponseError.generic
+-                        }
+-                        guard let resultInfo = resultData["info"] as? [String: Any] else {
+-                            throw ReponseError.generic
+-                        }
+-                        guard let token = resultData["token"] as? String else {
+-                            throw ReponseError.generic
+-                        }
+-                        guard let maskedCardNumber = resultInfo["masked_card_number"] as? String else {
+-                            throw ReponseError.generic
+-                        }
+-                        guard let cardType = resultInfo["card_type"] as? String else {
+-                            throw ReponseError.generic
+-                        }
+-
+-                        var last4 = maskedCardNumber
+-                        if last4.count > 4 {
+-                            let lastDigits = String(maskedCardNumber[maskedCardNumber.index(maskedCardNumber.endIndex, offsetBy: -4)...])
+-                            if lastDigits.allSatisfy(\.isNumber) {
+-                                last4 = "\(cardType) *\(lastDigits)"
+-                            }
+-                        }
+-
+-                        let responseJson: [String: Any] = [
+-                            "type": "card",
+-                            "token": "\(token)"
+-                        ]
+-
+-                        let serializedResponseJson = try JSONSerialization.data(withJSONObject: responseJson, options: [])
+-
+-                        guard let serializedResponseString = String(data: serializedResponseJson, encoding: .utf8) else {
+-                            throw ReponseError.generic
+-                        }
+-
+-                        strongSelf.completion(.webToken(BotCheckoutPaymentWebToken(
+-                            title: last4,
+-                            data: serializedResponseString,
+-                            saveOnServer: strongSelf.saveInfoItem.isOn
+-                        )))
+-                    } catch {
+-                        strongSelf.isVerifying = false
+-                        strongSelf.updateDone()
+-
+-                        strongSelf.present(textAlertController(context: strongSelf.context, title: nil, text: strongSelf.strings.Login_UnknownError, actions: [TextAlertAction(type: .defaultAction, title: strongSelf.strings.Common_OK, action: {
+-                        })]), nil)
+-                    }
+-                }
+-            })
+-            self.dataTask = dataTask
+-
+-            self.isVerifying = true
+-            self.updateDone()
+-
+-            dataTask.resume()
+-
+-            break
+-        }
++        let reason = self.strings.baseLanguageCode.hasPrefix("ru") ? "Внешние платежи отключены в этой сборке." : "External payments are disabled in this build."
++        self.present(textAlertController(context: self.context, title: "AyuGram", text: reason, actions: [
++            TextAlertAction(type: .defaultAction, title: self.strings.Common_OK, action: { [weak self] in self?.dismiss() })
++        ]), nil)
+     }
+     
+     private func updateDone() {
+diff --git a/submodules/BotPaymentsUI/Sources/BotCheckoutWebInteractionControllerNode.swift b/submodules/BotPaymentsUI/Sources/BotCheckoutWebInteractionControllerNode.swift
+index 8001a32a..0db5e1e9 100644
+--- a/submodules/BotPaymentsUI/Sources/BotCheckoutWebInteractionControllerNode.swift
++++ b/submodules/BotPaymentsUI/Sources/BotCheckoutWebInteractionControllerNode.swift
+@@ -77,9 +77,7 @@ final class BotCheckoutWebInteractionControllerNode: ViewControllerTracingNode,
+         self.webView = webView
+         self.view.addSubview(webView)
+         
+-        if let parsedUrl = URL(string: url) {
+-            webView.load(URLRequest(url: parsedUrl))
+-        }
++        webView.loadHTMLString("<meta name=viewport content='width=device-width'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><h3>AyuGram</h3><p>Внешнее содержимое отключено.</p><p>External content is disabled.</p>", baseURL: nil)
+     }
+     
+     func containerLayoutUpdated(_ layout: ContainerViewLayout, navigationBarHeight: CGFloat, transition: ContainedViewLayoutTransition) {
+diff --git a/submodules/BrowserUI/Sources/BrowserWebContent.swift b/submodules/BrowserUI/Sources/BrowserWebContent.swift
+index 37efac8c..237a2a54 100644
+--- a/submodules/BrowserUI/Sources/BrowserWebContent.swift
++++ b/submodules/BrowserUI/Sources/BrowserWebContent.swift
+@@ -28,108 +28,16 @@ import AuthConfirmationScreen
+ import WalletContext
+ 
+ private final class TonSchemeHandler: NSObject, WKURLSchemeHandler {
+-    private final class PendingTask {
+-        let sourceTask: any WKURLSchemeTask
+-        var urlSessionTask: URLSessionTask?
+-        let isCompleted = Atomic<Bool>(value: false)
+-        
+-        init(proxyServerHost: String, sourceTask: any WKURLSchemeTask) {
+-            self.sourceTask = sourceTask
+-            
+-            final class BoxedSourceTask: @unchecked Sendable {
+-                let value: any WKURLSchemeTask
+-                
+-                init(value: any WKURLSchemeTask) {
+-                    self.value = value
+-                }
+-            }
+-            let sourceTaskReference = BoxedSourceTask(value: sourceTask)
+-            
+-            let requestUrl = sourceTask.request.url
+-            
+-            var mappedHost: String = ""
+-            if let host = sourceTask.request.url?.host {
+-                mappedHost = host
+-                mappedHost = mappedHost.replacingOccurrences(of: "-", with: "-h")
+-                mappedHost = mappedHost.replacingOccurrences(of: ".", with: "-d")
+-            }
+-            
+-            var mappedPath = ""
+-            if let path = sourceTask.request.url?.path, !path.isEmpty {
+-                mappedPath = path
+-                if !path.hasPrefix("/") {
+-                    mappedPath = "/\(mappedPath)"
+-                }
+-            }
+-            let mappedUrl = "https://\(mappedHost).\(proxyServerHost)\(mappedPath)"
+-            let isCompleted = self.isCompleted
+-            self.urlSessionTask = URLSession.shared.dataTask(with: URLRequest(url: URL(string: mappedUrl)!), completionHandler: { data, response, error in
+-                if isCompleted.swap(true) {
+-                    return
+-                }
+-                
+-                if let error {
+-                    sourceTaskReference.value.didFailWithError(error)
+-                } else {
+-                    if let response {
+-                        if let response = response as? HTTPURLResponse, let requestUrl {
+-                            if let updatedResponse = HTTPURLResponse(
+-                                url: requestUrl,
+-                                statusCode: response.statusCode,
+-                                httpVersion: "HTTP/1.1",
+-                                headerFields: response.allHeaderFields as? [String: String] ?? [:]
+-                            ) {
+-                                sourceTaskReference.value.didReceive(updatedResponse)
+-                            } else {
+-                                sourceTaskReference.value.didReceive(response)
+-                            }
+-                        } else {
+-                            sourceTaskReference.value.didReceive(response)
+-                        }
+-                    }
+-                    if let data {
+-                        sourceTaskReference.value.didReceive(data)
+-                    }
+-                    sourceTaskReference.value.didFinish()
+-                }
+-            })
+-            self.urlSessionTask?.resume()
+-        }
+-        
+-        func cancel() {
+-            if let urlSessionTask = self.urlSessionTask {
+-                self.urlSessionTask = nil
+-                if !self.isCompleted.swap(true) {
+-                    switch urlSessionTask.state {
+-                    case .running, .suspended:
+-                        urlSessionTask.cancel()
+-                    default:
+-                        break
+-                    }
+-                }
+-            }
+-        }
+-    }
+-    
+-    private let proxyServerHost: String
+-    
+-    private var pendingTasks: [PendingTask] = []
+-    
+     init(proxyServerHost: String) {
+-        self.proxyServerHost = proxyServerHost
++        super.init()
+     }
+-    
++
+     func webView(_ webView: WKWebView, start urlSchemeTask: any WKURLSchemeTask) {
+-        self.pendingTasks.append(PendingTask(proxyServerHost: self.proxyServerHost, sourceTask: urlSchemeTask))
+-    }
+-    
+-    func webView(_ webView: WKWebView, stop urlSchemeTask: any WKURLSchemeTask) {
+-        if let index = self.pendingTasks.firstIndex(where: { $0.sourceTask === urlSchemeTask }) {
+-            let task = self.pendingTasks[index]
+-            self.pendingTasks.remove(at: index)
+-            task.cancel()
+-        }
++        urlSchemeTask.didFailWithError(URLError(.unsupportedURL))
+     }
++
++    func webView(_ webView: WKWebView, stop urlSchemeTask: any WKURLSchemeTask) {}
++
+ }
+ 
+ final class WebView: WKWebView {
+@@ -344,10 +252,9 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
+         self.webView.backgroundColor = presentationData.theme.list.plainBackgroundColor
+         self.webView.alpha = 0.0
+         
+-        if let request {
+-            self.webView.load(request)
+-        }
+-        
++        self.webView.loadHTMLString("<meta name=viewport content='width=device-width'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><h3>AyuGram</h3><p>Внешнее содержимое отключено.</p><p>External content is disabled.</p>", baseURL: nil)
++        self.webView.alpha = 1.0
++
+         self.webView.allowsBackForwardNavigationGestures = true
+         self.webView.scrollView.delegate = self
+         self.webView.scrollView.clipsToBounds = false
+@@ -753,11 +660,8 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
+     }
+     
+     func navigateTo(address: String) {
+-        let finalUrl = explicitUrl(address)
+-        guard let url = URL(string: finalUrl) else {
+-            return
+-        }
+-        self.webView.load(URLRequest(url: url))
++        self.webView.loadHTMLString("<meta name=viewport content='width=device-width'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><h3>AyuGram</h3><p>Внешнее содержимое отключено.</p><p>External content is disabled.</p>", baseURL: nil)
++        self.webView.alpha = 1.0
+     }
+     
+     func scrollToTop() {
+diff --git a/submodules/InstantPageUI/Sources/InstantPageWebEmbedNode.swift b/submodules/InstantPageUI/Sources/InstantPageWebEmbedNode.swift
+index 300745d8..daa68d79 100644
+--- a/submodules/InstantPageUI/Sources/InstantPageWebEmbedNode.swift
++++ b/submodules/InstantPageUI/Sources/InstantPageWebEmbedNode.swift
+@@ -64,16 +64,7 @@ final class InstantPageWebEmbedNode: ASDisplayNode, InstantPageNode {
+         }
+         webView.scrollView.isScrollEnabled = enableScrolling
+         
+-        if let html = html {
+-            webView.loadHTMLString(html, baseURL: nil)
+-        } else if let url = url, let parsedUrl = URL(string: url) {
+-            var request = URLRequest(url: parsedUrl)
+-            if let scheme = parsedUrl.scheme, let host = parsedUrl.host {
+-                let referrer = "\(scheme)://\(host)"
+-                request.setValue(referrer, forHTTPHeaderField: "Referer")
+-            }
+-            webView.load(request)
+-        }
++        webView.loadHTMLString("<meta name=viewport content='width=device-width'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><h3>AyuGram</h3><p>Внешнее содержимое отключено.</p><p>External content is disabled.</p>", baseURL: nil)
+         self.webView = webView
+     }
+     
+diff --git a/submodules/MtProtoKit/Sources/MTBackupAddressSignals.m b/submodules/MtProtoKit/Sources/MTBackupAddressSignals.m
+index fd24a11f..ee40f2c9 100644
+--- a/submodules/MtProtoKit/Sources/MTBackupAddressSignals.m
++++ b/submodules/MtProtoKit/Sources/MTBackupAddressSignals.m
+@@ -71,18 +71,6 @@
+ 
+ @end
+ 
+-static NSData *base64_decode(NSString *str) {
+-    if ([NSData instancesRespondToSelector:@selector(initWithBase64EncodedString:options:)]) {
+-        NSData *data = [[NSData alloc] initWithBase64EncodedString:str options:NSDataBase64DecodingIgnoreUnknownCharacters];
+-        return data;
+-    } else {
+-#pragma clang diagnostic push
+-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+-        return [[NSData alloc] initWithBase64Encoding:[str stringByReplacingOccurrencesOfString:@"[^A-Za-z0-9+/=]" withString:@"" options:NSRegularExpressionSearch range:NSMakeRange(0, [str length])]];
+-#pragma clang diagnostic pop
+-    }
+-}
+-
+ @implementation MTBackupAddressSignals
+ 
+ + (bool)checkIpData:(MTBackupDatacenterData *)data timestamp:(int32_t)timestamp source:(NSString *)source {
+@@ -97,108 +85,7 @@ static NSData *base64_decode(NSString *str) {
+ }
+ 
+ + (MTSignal *)fetchBackupIpsResolveGoogle:(bool)isTesting phoneNumber:(NSString *)phoneNumber currentContext:(MTContext *)currentContext addressOverride:(NSString *)addressOverride {
+-    NSArray *hosts = @[
+-        @[@"dns.google.com", @""],
+-    ];
+-    
+-    id<EncryptionProvider> encryptionProvider = currentContext.encryptionProvider;
+-    __weak MTContext *weakCurrentContext = currentContext;
+-    
+-    NSMutableArray *signals = [[NSMutableArray alloc] init];
+-    for (NSArray *hostAndHostname in hosts) {
+-        NSString *host = hostAndHostname[0];
+-        NSString *hostName = hostAndHostname[1];
+-        NSMutableDictionary *headers = [[NSMutableDictionary alloc] init];
+-        if ([hostName length] != 0) {
+-            headers[@"Host"] = hostName;
+-        }
+-        NSString *apvHost = @"apv3.stel.com";
+-        if (addressOverride != nil) {
+-            apvHost = addressOverride;
+-        }
+-        MTSignal *signal = [[[MTHttpRequestOperation dataForHttpUrl:[NSURL URLWithString:[NSString stringWithFormat:@"https://%@/resolve?name=%@&type=16&random_padding=%@", host, isTesting ? @"tapv3.stel.com" : apvHost, makeRandomPadding()]] headers:headers] mapToSignal:^MTSignal *(MTHttpResponse *response) {
+-            NSString *dateHeader = response.headers[@"Date"];
+-            if ([dateHeader isKindOfClass:[NSString class]]) {
+-                NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+-                NSLocale *usLocale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US"];
+-                [formatter setLocale:usLocale];
+-                [formatter setDateFormat:@"EEE',' dd' 'MMM' 'yyyy HH':'mm':'ss zzz"];
+-                NSDate *date = [formatter dateFromString:dateHeader];
+-                if (date != nil) {
+-                    double difference = [date timeIntervalSince1970] - [[NSDate date] timeIntervalSince1970];
+-                    [MTContext setFixedTimeDifference:(int32_t)difference];
+-                }
+-            }
+-            
+-            NSData *data = response.data;
+-            
+-            NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+-            if ([dict respondsToSelector:@selector(objectForKey:)]) {
+-                NSArray *answer = dict[@"Answer"];
+-                NSMutableArray *strings = [[NSMutableArray alloc] init];
+-                if ([answer respondsToSelector:@selector(objectAtIndex:)]) {
+-                    for (NSDictionary *value in answer) {
+-                        if ([value respondsToSelector:@selector(objectForKey:)]) {
+-                            NSString *part = value[@"data"];
+-                            if ([part respondsToSelector:@selector(characterAtIndex:)]) {
+-                                [strings addObject:part];
+-                            }
+-                        }
+-                    }
+-                    [strings sortUsingComparator:^NSComparisonResult(NSString *lhs, NSString *rhs) {
+-                        if (lhs.length > rhs.length) {
+-                            return NSOrderedAscending;
+-                        } else {
+-                            return NSOrderedDescending;
+-                        }
+-                    }];
+-                    
+-                    NSString *finalString = @"";
+-                    for (NSString *string in strings) {
+-                        finalString = [finalString stringByAppendingString:[string stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"="]]];
+-                    }
+-                    while (finalString.length % 4 != 0) {
+-                        finalString = [finalString stringByAppendingString:@"="];
+-                    }
+-                    
+-                    NSData *result = base64_decode(finalString);
+-                    NSMutableData *finalData = [[NSMutableData alloc] initWithData:result];
+-                    [finalData setLength:256];
+-                    MTBackupDatacenterData *datacenterData = MTIPDataDecode(encryptionProvider, finalData, phoneNumber);
+-                    __strong MTContext *strongCurrentContext = weakCurrentContext;
+-                    if (strongCurrentContext != nil && datacenterData != nil && [self checkIpData:datacenterData timestamp:(int32_t)[strongCurrentContext globalTime] source:@"resolveGoogle"]) {
+-                        return [MTSignal single:datacenterData];
+-                    }
+-                }
+-            }
+-            return [MTSignal complete];
+-        }] catch:^MTSignal *(__unused id error) {
+-            return [MTSignal complete];
+-        }];
+-        if (signals.count != 0) {
+-            signal = [signal delay:signals.count onQueue:[[MTQueue alloc] init]];
+-        }
+-        [signals addObject:signal];
+-    }
+-    
+-    return [[MTSignal mergeSignals:signals] take:1];
+-}
+-
+-static NSString *makeRandomPadding() {
+-    char validCharacters[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+-    int maxIndex = sizeof(validCharacters) - 1;
+-    
+-    int minPadding = 13;
+-    int maxPadding = 128;
+-    int padding = minPadding + arc4random_uniform(maxPadding - minPadding);
+-    NSMutableData *result = [[NSMutableData alloc] initWithLength:padding];
+-    for (NSUInteger i = 0; i < result.length; i++) {
+-        int index = arc4random_uniform(maxIndex);
+-        assert(index >= 0 && index < maxIndex);
+-        ((uint8_t *)(result.mutableBytes))[i] = validCharacters[index];
+-    }
+-    NSString *string = [[NSString alloc] initWithData:result encoding:NSUTF8StringEncoding];
+-    return string;
++    return [MTSignal complete];
+ }
+ 
+ MTAtomic *sharedFetchConfigKeychains() {
+diff --git a/submodules/PasscodeCore/Sources/Passcode.swift b/submodules/PasscodeCore/Sources/Passcode.swift
+index 549dd26c..ef22e525 100644
+--- a/submodules/PasscodeCore/Sources/Passcode.swift
++++ b/submodules/PasscodeCore/Sources/Passcode.swift
+@@ -70,6 +70,10 @@ public final class PasscodeEnvironment: @unchecked Sendable {
+     }
+ 
+     public func sharedAccessGroup() throws -> String {
++        // With no extensions, all main-app items live in the verified private Keychain group.
++        if self.isMainApp {
++            return try self.privateAccessGroup()
++        }
+         self.mutex.lock()
+         defer { self.mutex.unlock() }
+         guard let configuration = self.configuration else { throw PasscodeError.unavailable }
+diff --git a/submodules/SettingsUI/Sources/Data and Storage/DataAndStorageSettingsController.swift b/submodules/SettingsUI/Sources/Data and Storage/DataAndStorageSettingsController.swift
+index bcddcc95..4349bf37 100644
+--- a/submodules/SettingsUI/Sources/Data and Storage/DataAndStorageSettingsController.swift	
++++ b/submodules/SettingsUI/Sources/Data and Storage/DataAndStorageSettingsController.swift	
+@@ -624,21 +624,7 @@ private func dataAndStorageControllerEntries(context: AccountContext, state: Dat
+         entries.append(.sensitiveContentInfo(presentationData.strings.Settings_SensitiveContentInfo))
+     }
+     
+-    let proxyValue: String
+-    if let proxySettings = data.proxySettings, let activeServer = proxySettings.activeServer, proxySettings.enabled {
+-        switch activeServer.connection {
+-            case .socks5:
+-                proxyValue = presentationData.strings.ChatSettings_ConnectionType_UseSocks5
+-            case .mtp:
+-                proxyValue = presentationData.strings.SocksProxySetup_ProxyTelegram
+-            case .web:
+-                proxyValue = presentationData.strings.SocksProxySetup_ProxyWeb
+-        }
+-    } else {
+-        proxyValue = presentationData.strings.GroupInfo_SharedMediaNone
+-    }
+-    entries.append(.connectionHeader(presentationData.theme, presentationData.strings.ChatSettings_ConnectionType_Title.uppercased()))
+-    entries.append(.connectionProxy(presentationData.theme, presentationData.strings.SocksProxySetup_Title, proxyValue))
++    // AyuGram connects directly. No proxy settings row.
+         
+     return entries
+ }
+diff --git a/submodules/TelegramCore/Sources/Account/Account.swift b/submodules/TelegramCore/Sources/Account/Account.swift
+index c3f81b5f..fff42d9e 100644
+--- a/submodules/TelegramCore/Sources/Account/Account.swift
++++ b/submodules/TelegramCore/Sources/Account/Account.swift
+@@ -1360,6 +1360,7 @@ public class Account {
+         self.network = network
+         self.networkArguments = networkArguments
+         self.peerId = peerId
++        AyuPrivacy.bind(postbox, record: id.int64)
+         
+         self.auxiliaryMethods = auxiliaryMethods
+         self.supplementary = supplementary
+@@ -1668,9 +1669,7 @@ public class Account {
+             network.disableRustEngine(reason: reason ?? "")
+         }))
+         #endif
+-        if !supplementary {
+-            self.managedOperationsDisposable.add(managedNetworkTelemetryReports(postbox: postbox, network: network).start())
+-        }
++        // No network telemetry reporter in AyuGram.
+ 
+         if !supplementary {
+             let mediaBox = postbox.mediaBox
+@@ -1722,28 +1721,7 @@ public class Account {
+     }
+     
+     private func postSmallLogIfNeeded() {
+-        #if !os(macOS)
+-        let timestamp = CFAbsoluteTimeGetCurrent()
+-        if self.lastSmallLogPostTimestamp == nil || self.lastSmallLogPostTimestamp! < timestamp - 30.0 {
+-            self.lastSmallLogPostTimestamp = timestamp
+-            let network = self.network
+-            
+-            self.smallLogPostDisposable.set((Logger.shared.collectShortLog()
+-            |> mapToSignal { events -> Signal<Never, NoError> in
+-                if events.isEmpty {
+-                    return .complete()
+-                } else {
+-                    return network.request(Api.functions.help.saveAppLog(events: events.map { event -> Api.InputAppEvent in
+-                        return .inputAppEvent(.init(time: event.0, type: "", peer: 0, data: .jsonString(.init(value: event.1))))
+-                    }))
+-                    |> ignoreValues
+-                    |> `catch` { _ -> Signal<Never, NoError> in
+-                        return .complete()
+-                    }
+-                }
+-            }).start())
+-        }
+-        #endif
++        return
+     }
+     
+     public func resetStateManagement() {
+diff --git a/submodules/TelegramCore/Sources/Account/AccountManager.swift b/submodules/TelegramCore/Sources/Account/AccountManager.swift
+index 6e92795f..7736cbf2 100644
+--- a/submodules/TelegramCore/Sources/Account/AccountManager.swift
++++ b/submodules/TelegramCore/Sources/Account/AccountManager.swift
+@@ -370,6 +370,8 @@ public func currentAccount(allocateIfNotExists: Bool, networkArguments: NetworkI
+ public func logoutFromAccount(id: AccountRecordId, accountManager: AccountManager<TelegramAccountManagerTypes>, alreadyLoggedOutRemotely: Bool) -> Signal<Void, NoError> {
+     Logger.shared.log("AccountManager", "logoutFromAccount \(id)")
+     return accountManager.transaction { transaction -> Void in
++        HGramHistory.retire(id.int64)
++        AyuPrivacy.retire(id.int64)
+         transaction.updateRecord(id, { current in
+             if alreadyLoggedOutRemotely {
+                 return nil
+@@ -414,6 +416,8 @@ public func managedCleanupAccounts(networkArguments: NetworkInitializationArgume
+                 outer: for record in view.records {
+                     for attribute in record.attributes {
+                         if case .loggedOut = attribute {
++                            HGramHistory.retire(record.id.int64)
++                            AyuPrivacy.retire(record.id.int64)
+                             validIds[record.id] = record.attributes
+                             continue outer
+                         }
+diff --git a/submodules/TelegramCore/Sources/Network/Network.swift b/submodules/TelegramCore/Sources/Network/Network.swift
+index 1072269c..7d1eaa4a 100644
+--- a/submodules/TelegramCore/Sources/Network/Network.swift
++++ b/submodules/TelegramCore/Sources/Network/Network.swift
+@@ -754,20 +754,8 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
+             let rustEngineWaitsForWebProxy = false
+             let switchingEngine: SwitchingNetworkEngine? = nil
+             #endif
+-            let telemetryDirectory = basePath + "/network-telemetry"
+-            let telemetryConfiguration = NetworkTelemetryConfiguration.with(appConfiguration: appConfiguration)
+-            let telemetry: NetworkTelemetry?
+-            if networkTelemetryShouldRecord(supplementary: supplementary, isAppExtension: isAppExtension, configuration: telemetryConfiguration) {
+-                telemetry = NetworkTelemetry.shared(directory: telemetryDirectory, layer: Int32(serialization.currentLayer()), app: arguments.appVersion, system: networkTelemetrySystemVersion(), variant: telemetryConfiguration.variant, stalledAfter: networkTelemetryOverrides.stalledAfter ?? NetworkTelemetry.stalledAfter, watchEvery: networkTelemetryOverrides.watchEvery ?? NetworkTelemetry.watchEvery)
+-            } else {
+-                telemetry = nil
+-                if !supplementary && !isAppExtension {
+-                    Queue.concurrentBackgroundQueue().async {
+-                        try? FileManager.default.removeItem(atPath: telemetryDirectory)
+-                    }
+-                }
+-            }
+-            let recordedEngine: NetworkEngine = telemetry.flatMap { RecordingNetworkEngine(engine: switchingEngine ?? resolvedEngine, telemetry: $0) } ?? switchingEngine ?? resolvedEngine
++            // No local network event recording, including when a server config enables sampling.
++            let recordedEngine: NetworkEngine = switchingEngine ?? resolvedEngine
+             // The main app's account networks keep a launch timeline; a measurement launch (`TG_LAUNCH_SYNC_REQUESTS=1`)
+             // also counts the requests sent before the title clears, through a wrapper no other launch has.
+             let launchTimeline: LaunchSyncTimeline? = !supplementary && !isAppExtension ? LaunchSyncTimeline.forAccount(id: accountId.int64) : nil
+@@ -793,7 +781,7 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
+                 useExperimentalFeatures = false
+             }
+             
+-            let network = Network(queue: queue, datacenterId: datacenterId, context: context, engine: engine, switchingEngine: switchingEngine, engineFactory: arguments.networkEngineFactory, rustEngineDisabled: rustEngineDisabled, rustEngineWaitsForWebProxy: rustEngineWaitsForWebProxy, mainSession: mainSession, mainSessionDelegate: mainSessionDelegate, telemetry: telemetry, _connectionStatus: connectionStatus, basePath: basePath, appDataDisposable: appDataDisposable, encryptionProvider: arguments.encryptionProvider, useRequestTimeoutTimers: useRequestTimeoutTimers, useBetaFeatures: arguments.useBetaFeatures, useExperimentalFeatures: useExperimentalFeatures, baseTcpConnectionInterfaceFactory: baseTcpConnectionInterfaceFactory, isAppExtension: isAppExtension, initialWebProxyActive: initialActiveServer?.isWebProxy == true, launchTimeline: launchTimeline, awaitsLaunchLead: mainSessionAwaitsLaunchLead)
++            let network = Network(hgramRecord: accountId.int64, queue: queue, datacenterId: datacenterId, context: context, engine: engine, switchingEngine: switchingEngine, engineFactory: arguments.networkEngineFactory, rustEngineDisabled: rustEngineDisabled, rustEngineWaitsForWebProxy: rustEngineWaitsForWebProxy, mainSession: mainSession, mainSessionDelegate: mainSessionDelegate, telemetry: nil, _connectionStatus: connectionStatus, basePath: basePath, appDataDisposable: appDataDisposable, encryptionProvider: arguments.encryptionProvider, useRequestTimeoutTimers: useRequestTimeoutTimers, useBetaFeatures: arguments.useBetaFeatures, useExperimentalFeatures: useExperimentalFeatures, baseTcpConnectionInterfaceFactory: baseTcpConnectionInterfaceFactory, isAppExtension: isAppExtension, initialWebProxyActive: initialActiveServer?.isWebProxy == true, launchTimeline: launchTimeline, awaitsLaunchLead: mainSessionAwaitsLaunchLead)
+             launchTimeline?.mark(.networkCreated)
+ 
+             if let data = appConfiguration.data, let notifyInterval = data["upload_premium_speedup_notify_period"] as? Double {
+@@ -949,6 +937,7 @@ private final class NetworkSpeedLimitedEventState {
+ }
+ 
+ public final class Network: NSObject {
++    let hgramRecord: Int64?
+     public let encryptionProvider: EncryptionProvider
+     
+     private let queue: Queue
+@@ -1051,7 +1040,8 @@ public final class Network: NSObject {
+         return self.engine.kind
+     }
+     
+-    fileprivate init(queue: Queue, datacenterId: Int, context: MTContext, engine: NetworkEngine, switchingEngine: SwitchingNetworkEngine?, engineFactory: NetworkEngineFactory?, rustEngineDisabled: Bool, rustEngineWaitsForWebProxy: Bool, mainSession: NetworkEngineSession, mainSessionDelegate: NetworkMainSessionDelegate, telemetry: NetworkTelemetry?, _connectionStatus: Promise<ConnectionStatus>, basePath: String, appDataDisposable: Disposable, encryptionProvider: EncryptionProvider, useRequestTimeoutTimers: Bool, useBetaFeatures: Bool, useExperimentalFeatures: Bool, baseTcpConnectionInterfaceFactory: ((MTTcpConnectionInterfaceDelegate, DispatchQueue) -> MTTcpConnectionInterface)?, isAppExtension: Bool, initialWebProxyActive: Bool, launchTimeline: LaunchSyncTimeline? = nil, awaitsLaunchLead: Bool = false) {
++    fileprivate init(hgramRecord: Int64?, queue: Queue, datacenterId: Int, context: MTContext, engine: NetworkEngine, switchingEngine: SwitchingNetworkEngine?, engineFactory: NetworkEngineFactory?, rustEngineDisabled: Bool, rustEngineWaitsForWebProxy: Bool, mainSession: NetworkEngineSession, mainSessionDelegate: NetworkMainSessionDelegate, telemetry: NetworkTelemetry?, _connectionStatus: Promise<ConnectionStatus>, basePath: String, appDataDisposable: Disposable, encryptionProvider: EncryptionProvider, useRequestTimeoutTimers: Bool, useBetaFeatures: Bool, useExperimentalFeatures: Bool, baseTcpConnectionInterfaceFactory: ((MTTcpConnectionInterfaceDelegate, DispatchQueue) -> MTTcpConnectionInterface)?, isAppExtension: Bool, initialWebProxyActive: Bool, launchTimeline: LaunchSyncTimeline? = nil, awaitsLaunchLead: Bool = false) {
++        self.hgramRecord = hgramRecord
+         self.encryptionProvider = encryptionProvider
+         self.launchLeadAvailable = Atomic(value: awaitsLaunchLead)
+         
+@@ -1925,6 +1915,7 @@ extension Network {
+             mainSession.awaitLaunchLead()
+         }
+         return Network(
++            hgramRecord: nil,
+             queue: Queue(),
+             datacenterId: datacenterId,
+             context: context,
+diff --git a/submodules/TelegramCore/Sources/Network/ProxyServersStatuses.swift b/submodules/TelegramCore/Sources/Network/ProxyServersStatuses.swift
+index 7cd12a04..f865752d 100644
+--- a/submodules/TelegramCore/Sources/Network/ProxyServersStatuses.swift
++++ b/submodules/TelegramCore/Sources/Network/ProxyServersStatuses.swift
+@@ -14,23 +14,7 @@ private final class ProxyServerItemContext {
+     var value: ProxyServerStatus = .checking
+     
+     init(queue: Queue, context: MTContext, datacenterId: Int, server: ProxyServerSettings, updated: @escaping (ProxyServerStatus) -> Void) {
+-        self.disposable = (Signal<ProxyServerStatus, NoError> { subscriber in
+-            let disposable = MTProxyConnectivity.pingProxy(with: context, datacenterId: datacenterId, settings: server.mtProxySettings).start(next: { next in
+-                if let next = next as? MTProxyConnectivityStatus {
+-                    if !next.reachable {
+-                        subscriber.putNext(.notAvailable)
+-                    } else {
+-                        subscriber.putNext(.available(next.roundTripTime))
+-                    }
+-                }
+-            })
+-            
+-            return ActionDisposable {
+-                disposable?.dispose()
+-            }
+-        } |> runOn(queue)).start(next: { status in
+-            updated(status)
+-        })
++        self.value = .notAvailable
+     }
+     
+     deinit {
+diff --git a/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift b/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift
+index 5d933383..4154aeb9 100644
+--- a/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift
++++ b/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift
+@@ -280,6 +280,10 @@ private func requestEditMessageInternal(accountPeerId: PeerId, postbox: Postbox,
+                                         updatePeers(transaction: transaction, accountPeerId: accountPeerId, peers: peers)
+ 
+                                         if let message = StoreMessage(apiMessage: message, accountPeerId: accountPeerId, peerIsForum: peer.isForumOrMonoForum), case let .Id(id) = message.id {
++                                            if let record = network.hgramRecord, id == messageId, !message.flags.contains(.CopyProtected), message.media.isEmpty,
++                                               !message.attributes.contains(where: { $0 is AutoremoveTimeoutMessageAttribute || $0 is AutoclearTimeoutMessageAttribute || $0 is EphemeralMessageAttribute }) {
++                                                hgramCapture(transaction: transaction, record: record, owner: accountPeerId, id: id, kind: .edit, replacement: message.text)
++                                            }
+                                             transaction.updateMessage(id, update: { previousMessage in
+                                                 var updatedFlags = message.flags
+                                                 var updatedLocalTags = message.localTags
+diff --git a/submodules/TelegramCore/Sources/Settings/ProxySettings.swift b/submodules/TelegramCore/Sources/Settings/ProxySettings.swift
+index 1245976b..7505a499 100644
+--- a/submodules/TelegramCore/Sources/Settings/ProxySettings.swift
++++ b/submodules/TelegramCore/Sources/Settings/ProxySettings.swift
+@@ -157,12 +157,5 @@ private func webProxyPercentEncodedAddress(_ value: String) -> String {
+ }
+ 
+ public func updateProxySettingsInteractively(transaction: AccountManagerModifier<TelegramAccountManagerTypes>, _ f: @escaping (ProxySettings) -> ProxySettings) -> Bool {
+-    var hasChanges = false
+-    transaction.updateSharedData(SharedDataKeys.proxySettings, { current in
+-        let previous = current?.get(ProxySettings.self) ?? ProxySettings.defaultSettings
+-        let updated = f(previous)
+-        hasChanges = previous != updated
+-        return PreferencesEntry(updated)
+-    })
+-    return hasChanges
++    return false
+ }
+diff --git a/submodules/TelegramCore/Sources/State/AccountTaskManager.swift b/submodules/TelegramCore/Sources/State/AccountTaskManager.swift
+index 7e010354..3ffbc1c3 100644
+--- a/submodules/TelegramCore/Sources/State/AccountTaskManager.swift
++++ b/submodules/TelegramCore/Sources/State/AccountTaskManager.swift
+@@ -341,7 +341,7 @@ final class AccountTaskManager {
+             loops.add(managedSynchronizeEmojiKeywordsOperations(postbox: self.stateManager.postbox, network: self.stateManager.network, stateManager: self.stateManager).start())
+             loops.add(managedChatListFilters(postbox: self.stateManager.postbox, network: self.stateManager.network, accountPeerId: self.stateManager.accountPeerId, stateManager: self.stateManager).start())
+             loops.add(managedLocalizationUpdatesOperations(accountManager: self.accountManager, postbox: self.stateManager.postbox, network: self.stateManager.network, stateManager: self.stateManager).start())
+-            loops.add(managedSynchronizeAppLogEventsOperations(postbox: self.stateManager.postbox, network: self.stateManager.network, stateManager: self.stateManager).start())
++            // No app-log uploader in AyuGram.
+             return loops
+         }
+         
+diff --git a/submodules/TelegramCore/Sources/State/AppLogEventCollection.swift b/submodules/TelegramCore/Sources/State/AppLogEventCollection.swift
+index 60f65c8e..ed646db3 100644
+--- a/submodules/TelegramCore/Sources/State/AppLogEventCollection.swift
++++ b/submodules/TelegramCore/Sources/State/AppLogEventCollection.swift
+@@ -37,11 +37,7 @@ enum AppLogEventCollection {
+     private static var contexts: [ObjectIdentifier: Entry] = [:]
+ 
+     static var allowsLegacyEvents: Bool {
+-        #if os(macOS)
+         return false
+-        #else
+-        return true
+-        #endif
+     }
+ 
+     @discardableResult
+diff --git a/submodules/TelegramCore/Sources/SyncCore/SyncCore_ProxySettings.swift b/submodules/TelegramCore/Sources/SyncCore/SyncCore_ProxySettings.swift
+index 3fda88e0..d6457929 100644
+--- a/submodules/TelegramCore/Sources/SyncCore/SyncCore_ProxySettings.swift
++++ b/submodules/TelegramCore/Sources/SyncCore/SyncCore_ProxySettings.swift
+@@ -127,10 +127,6 @@ public struct ProxySettings: Codable, Equatable {
+     }
+     
+     public var effectiveActiveServer: ProxyServerSettings? {
+-        if self.enabled, let activeServer = self.activeServer {
+-            return activeServer
+-        } else {
+-            return nil
+-        }
++        return nil
+     }
+ }
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/AccountData/TelegramEngineAccountData.swift b/submodules/TelegramCore/Sources/TelegramEngine/AccountData/TelegramEngineAccountData.swift
+index 968c665a..42f096d0 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/AccountData/TelegramEngineAccountData.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/AccountData/TelegramEngineAccountData.swift
+@@ -80,10 +80,7 @@ public extension TelegramEngine {
+         }
+ 
+         public func addAppLogEvent(time: Double = Date().timeIntervalSince1970, type: String, data: @autoclosure () -> JSON, context: AppLogEventContext) {
+-            AppLogEventCollection.perform(owner: self.account.postbox, identifiers: [context.identifier]) {
+-                let data = data()
+-                _internal_addAppLogEvent(postbox: self.account.postbox, time: time, type: type, data: data, context: context)
+-            }
++            return
+         }
+ 
+         public func requestChangeAccountPhoneNumberVerification(apiId: Int32, apiHash: String, phoneNumber: String, pushNotificationConfiguration: AuthorizationCodePushNotificationConfiguration?, firebaseSecretStream: Signal<[String: String], NoError>) -> Signal<ChangeAccountPhoneNumberData, RequestChangeAccountPhoneNumberVerificationError> {
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Calls/RateCall.swift b/submodules/TelegramCore/Sources/TelegramEngine/Calls/RateCall.swift
+index 4b4e36b1..092fa406 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Calls/RateCall.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Calls/RateCall.swift
+@@ -20,68 +20,9 @@ public enum SaveCallDebugLogResult {
+ }
+ 
+ func _internal_saveCallDebugLog(network: Network, callId: CallId, log: String) -> Signal<SaveCallDebugLogResult, NoError> {
+-    if log.count > 1024 * 16 {
+-        return .complete()
+-    }
+-    return network.request(Api.functions.phone.saveCallDebug(peer: Api.InputPhoneCall.inputPhoneCall(.init(id: callId.id, accessHash: callId.accessHash)), debug: .dataJSON(.init(data: log))))
+-    |> `catch` { _ -> Signal<Api.Bool, NoError> in
+-        return .single(.boolTrue)
+-    }
+-    |> map { result -> SaveCallDebugLogResult in
+-        switch result {
+-        case .boolFalse:
+-            return .sendFullLog
+-        case .boolTrue:
+-            return .done
+-        }
+-    }
++    return .complete()
+ }
+ 
+ func _internal_saveCompleteCallDebugLog(account: Account, callId: CallId, logPath: String) -> Signal<Never, NoError> {
+-    let tempFile = TempBox.shared.tempFile(fileName: "log.txt.gz")
+-    
+-    do {
+-        guard let data = try? Data(contentsOf: URL(fileURLWithPath: logPath), options: .mappedIfSafe) else {
+-            Logger.shared.log("saveCompleteCallDebugLog", "Failed to open log file")
+-            
+-            return .complete()
+-        }
+-        
+-        guard let gzippedData = MTGzip.compress(data) else {
+-            Logger.shared.log("saveCompleteCallDebugLog", "Failed to compress log file")
+-            
+-            return .complete()
+-        }
+-        
+-        guard let _ = try? gzippedData.write(to: URL(fileURLWithPath: tempFile.path), options: .atomic) else {
+-            Logger.shared.log("saveCompleteCallDebugLog", "Failed to write compressed log file")
+-            
+-            return .complete()
+-        }
+-    }
+-    
+-    guard let size = fileSize(tempFile.path) else {
+-        Logger.shared.log("saveCompleteCallDebugLog", "Could not get log file size")
+-        
+-        return .complete()
+-    }
+-    
+-    return multipartUpload(network: account.network, postbox: account.postbox, source: .tempFile(tempFile), encrypt: false, tag: nil, hintFileSize: size, hintFileIsLarge: false, forceNoBigParts: true, useLargerParts: false)
+-    |> mapToSignal { value -> Signal<Never, MultipartUploadError> in
+-        switch value {
+-        case .progress:
+-            return .complete()
+-        case let .inputFile(inputFile):
+-            return account.network.request(Api.functions.phone.saveCallLog(peer: Api.InputPhoneCall.inputPhoneCall(.init(id: callId.id, accessHash: callId.accessHash)), file: inputFile))
+-            |> mapError { _ -> MultipartUploadError in
+-                return .generic
+-            }
+-            |> ignoreValues
+-        case .inputSecretFile:
+-            return .fail(.generic)
+-        }
+-    }
+-    |> `catch` { _ -> Signal<Never, NoError> in
+-        return .complete()
+-    }
++    return .complete()
+ }
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Feed/TelegramEngineFeed.swift b/submodules/TelegramCore/Sources/TelegramEngine/Feed/TelegramEngineFeed.swift
+index 75ff61c7..6b4f6047 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Feed/TelegramEngineFeed.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Feed/TelegramEngineFeed.swift
+@@ -40,9 +40,7 @@ public extension TelegramEngine {
+         }
+ 
+         public func resumeEventReporting() {
+-#if TELEGRAM_NEWS_FEED_API
+-            _ = self.account.feedEventReporter
+-#endif
++            return
+         }
+ 
+         /// `held`: a timed action (reads.md §5), kept in the outbox from the tap and sent when `releaseEvent` gives its
+@@ -50,13 +48,6 @@ public extension TelegramEngine {
+         /// ends at 1 h, sent with the duration so far. `eventTime` is by the device clock; it is sent in server time.
+         @discardableResult
+         public func reportEvent(peerId: PeerId, messageId: Int32, action: EngineFeedAction, surface: EngineFeedSurface, attribution: EngineFeedAttribution? = nil, durationMs: Int32? = nil, eventTime: Int32 = Int32(clamping: Int64(Date().timeIntervalSince1970)), held: Bool = false, via: EngineMessage.Id? = nil) -> Int64? {
+-#if TELEGRAM_NEWS_FEED_API
+-            let randomId = Int64.random(in: 1 ... Int64.max)
+-            if let event = PendingFeedEvent(peerId: peerId, messageId: messageId, action: action, surface: surface, attribution: attribution, durationMs: durationMs, eventTime: eventTime &+ feedTimeOffset(self.account.network), randomId: randomId, held: held, via: via) {
+-                self.account.feedEventReporter.enqueue(event)
+-                return randomId
+-            }
+-#endif
+             return nil
+         }
+ 
+@@ -67,16 +58,12 @@ public extension TelegramEngine {
+ 
+         /// A held event is sent, with its duration (nil: untimed).
+         public func releaseEvent(id: Int64, durationMs: Int32?) {
+-#if TELEGRAM_NEWS_FEED_API
+-            self.account.feedEventReporter.release(randomId: id, durationMs: durationMs)
+-#endif
++            return
+         }
+ 
+         /// A held event is dropped, never sent.
+         public func dropEvent(id: Int64) {
+-#if TELEGRAM_NEWS_FEED_API
+-            self.account.feedEventReporter.drop(randomId: id)
+-#endif
++            return
+         }
+ 
+         /// An action on a forward outside channels (reads.md §6): under the source channel and post, with the place's
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/DeleteMessagesInteractively.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/DeleteMessagesInteractively.swift
+index e32a434f..f092a498 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/DeleteMessagesInteractively.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/DeleteMessagesInteractively.swift
+@@ -4,6 +4,34 @@ import SwiftSignalKit
+ internal import TelegramApi
+ import MtProtoKit
+ 
++// Only ordinary text in private cloud chats. Do not retain content when protection is unknown.
++func hgramCapture(transaction: Transaction, record: Int64, owner: PeerId, id: MessageId, kind: HGramHistory.Kind, replacement: String? = nil) {
++    guard id.namespace == Namespaces.Message.Cloud, id.peerId.namespace == Namespaces.Peer.CloudUser,
++          id.id > 0, let message = transaction.getMessage(id),
++          message.forwardInfo == nil, !message.flags.contains(.Failed), !message.flags.contains(.Unsent),
++          !message.isCopyProtected(), message.media.isEmpty, message.restrictedContentAttribute == nil,
++          !message.text.isEmpty, message.text != replacement,
++          let user = transaction.getPeer(id.peerId) as? TelegramUser, user.botInfo == nil,
++          let cached = transaction.getPeerCachedData(peerId: id.peerId) as? CachedUserData,
++          cached.myCopyProtectionEnableDate == nil, !cached.flags.contains(.copyProtectionEnabled),
++          case .known(nil) = cached.autoremoveTimeout else { return }
++    if kind == .incomingEdit || kind == .incomingDeletion {
++        guard id.peerId != owner, message.author?.id == id.peerId, message.flags.contains(.Incoming) else { return }
++    } else {
++        guard message.author?.id == owner, !message.flags.contains(.Incoming) else { return }
++    }
++    for attribute in message.attributes {
++        if attribute is AutoremoveTimeoutMessageAttribute || attribute is AutoclearTimeoutMessageAttribute ||
++            attribute is EphemeralMessageAttribute || attribute is EphemeralOutgoingMessageAttribute ||
++            attribute is EphemeralReplacementMessageAttribute || attribute is InlineBotMessageAttribute ||
++            attribute is GuestChatMessageAttribute || attribute is ForwardSourceInfoAttribute ||
++            attribute is RichTextMessageAttribute || attribute is OutgoingScheduleInfoMessageAttribute {
++            return
++        }
++    }
++    HGramHistory.record(kind, record: record, messageId: id.id, text: message.text)
++}
++
+ private enum EphemeralDeleteMessageRequest {
+     case message(peer: Api.InputPeer, receiverId: Api.InputUser, id: Int32)
+     case welcomeMessage(peer: Api.InputPeer, id: Int32)
+@@ -37,6 +65,9 @@ func _internal_deleteMessagesInteractively(account: Account, messageIds: [Messag
+             }
+         }
+ 
++        for id in messageIds {
++            hgramCapture(transaction: transaction, record: account.id.int64, owner: account.peerId, id: id, kind: .deletion)
++        }
+         deleteMessagesInteractively(transaction: transaction, stateManager: account.stateManager, postbox: account.postbox, messageIds: messageIds, type: type, removeIfPossiblyDelivered: true)
+         return ephemeralRequests
+     }
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift
+index 7feca917..90edc5a9 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift
+@@ -2033,6 +2033,10 @@ public extension TelegramEngine {
+         }
+         
+         public func markStoryAsSeen(peerId: EnginePeer.Id, id: Int32, asPinned: Bool) -> Signal<Never, NoError> {
++            // Do not queue a read for later delivery or increment a pinned story counter.
++            guard !AyuPrivacy.forRecord(self.account.id.int64).current.contains(.stories) else {
++                return .complete()
++            }
+             return _internal_markStoryAsSeen(account: self.account, peerId: peerId, id: id, asPinned: asPinned)
+         }
+         
+@@ -2052,6 +2056,24 @@ public extension TelegramEngine {
+             return _internal_exportStoryLink(account: self.account, peerId: peerId, id: id)
+         }
+         
++        /// Only a live deadline from Telegram confirms activation. Do not synthesize a timer.
++        public func hgramActivateStoryPrivacy() -> Signal<Int32?, NoError> {
++            let account = self.account
++            return account.network.request(Api.functions.stories.activateStealthMode(flags: 3), automaticFloodWait: false, failOnServerErrors: true)
++            |> map { updates -> Int32? in
++                account.stateManager.addUpdates(updates)
++                for update in updates.allUpdates {
++                    if case let .updateStoriesStealthMode(data) = update,
++                       let until = Stories.StealthModeState(apiMode: data.stealthMode).activeUntilTimestamp,
++                       TimeInterval(until) > Date().timeIntervalSince1970 {
++                        return until
++                    }
++                }
++                return nil
++            }
++            |> `catch` { _ -> Signal<Int32?, NoError> in .single(nil) }
++        }
++
+         public func enableStoryStealthMode() -> Signal<Never, NoError> {
+             return _internal_enableStoryStealthMode(account: self.account)
+         }
+@@ -2232,49 +2254,11 @@ public extension TelegramEngine {
+         /// `via`: a forward of a post of `peerId` in the chat it was read in, for the channel's peer when its access hash
+         /// is missing (`inputPeerChannelFromMessage`, reads.md §6).
+         public func reportPeerReadMetrics(peerId: EnginePeer.Id, via: EngineMessage.Id? = nil, metrics: [TelegramMessageReadMetric]) -> Signal<Never, NoError> {
+-            return self.account.postbox.transaction { transaction -> Api.InputPeer? in
+-                return transaction.getPeer(peerId).flatMap { apiInputPeer($0, sourceMessageId: via, transaction: transaction) }
+-            }
+-            |> mapToSignal { inputPeer -> Signal<Never, NoError> in
+-                guard let inputPeer else {
+-                    return .complete()
+-                }
+-                // event_time in server time (events.md D14).
+-                let offset = feedTimeOffset(self.account.network)
+-                let metrics = metrics.map { metric -> TelegramMessageReadMetric in
+-                    var metric = metric
+-                    metric.eventTime = metric.eventTime.map { $0 &+ offset }
+-                    return metric
+-                }
+-                for metric in metrics {
+-                    Logger.shared.log("ReadMetrics", metric.logDescription)
+-                }
+-                // A read is sent at most once (reads.md §5): no resend on a flood wait or a server error. At most 100 per
+-                // call, the rest in the next calls one after another: the server refuses a larger call whole (its flood
+-                // limits count reads, 600 a minute and 1500 in five minutes).
+-                var signal: Signal<Never, NoError> = .complete()
+-                for start in stride(from: 0, to: metrics.count, by: readMetricsPerCall) {
+-                    signal = signal |> then(requestPeerReadMetrics(peer: inputPeer, metrics: Array(metrics[start ..< min(start + readMetricsPerCall, metrics.count)]), request: { request in
+-                        self.account.network.request(request, automaticFloodWait: false, failOnServerErrors: true)
+-                    }))
+-                }
+-                return signal
+-            }
++            return .complete()
+         }
+         
+         public func reportMusicListened(file: FileMediaReference, duration: Int) -> Signal<Never, NoError> {
+-            guard let resource = file.media.resource as? CloudDocumentMediaResource, let reference = file.resourceReference(file.media.resource) as? TelegramCloudMediaResourceWithFileReference else {
+-                return .complete()
+-            }
+-            return self.account.network.request(Api.functions.messages.reportMusicListen(id: .inputDocument(Api.InputDocument.Cons_inputDocument(
+-                id: resource.fileId,
+-                accessHash: resource.accessHash,
+-                fileReference: Buffer(data: reference.fileReference ?? Data())
+-            )), listenedDuration: Int32(clamping: duration)))
+-            |> `catch` { _ -> Signal<Api.Bool, NoError> in
+-                return .single(.boolFalse)
+-            }
+-            |> ignoreValues
++            return .complete()
+         }
+         
+         public func composeAIMessageStyles() -> Signal<[TelegramComposeAIMessageMode.CloudStyle], NoError> {
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift
+index 939eafa5..b78bd7ff 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift
+@@ -175,6 +175,7 @@ enum PeerInfoSettingsSection {
+     case devices
+     case chatFolders
+     case notificationsAndSounds
++    case hgram
+     case privacyAndSecurity
+     case passwordSetup
+     case dataAndStorage
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift
+index fc2a50f5..c9adcd69 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift
+@@ -105,6 +105,8 @@ extension PeerInfoScreenNode {
+             if let settings = self.data?.globalSettings {
+                 push(notificationsAndSoundsController(context: self.context, exceptionsList: settings.notificationExceptions))
+             }
++        case .hgram:
++            push(hgramController(context: self.context))
+         case .privacyAndSecurity:
+             if let settings = self.data?.globalSettings {
+                 let _ = (combineLatest(self.blockedPeers.get(), self.hasTwoStepAuth.get())
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift
+index db6637da..54e902f5 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift
+@@ -273,6 +273,9 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
+     items[.advanced]!.append(PeerInfoScreenDisclosureItem(id: 1, text: presentationData.strings.Settings_PrivacySettings, icon: PresentationResourcesSettings.security, action: {
+         interaction.openSettings(.privacyAndSecurity)
+     }))
++    items[.advanced]!.append(PeerInfoScreenDisclosureItem(id: 7801, text: "AyuGram", icon: PresentationResourcesSettings.myProfile, action: {
++        interaction.openSettings(.hgram)
++    }))
+     items[.advanced]!.append(PeerInfoScreenDisclosureItem(id: 2, text: presentationData.strings.Settings_ChatSettings, icon: PresentationResourcesSettings.dataAndStorage, action: {
+         interaction.openSettings(.dataAndStorage)
+     }))
+diff --git a/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsActions.swift b/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsActions.swift
+index da76cf78..74f2ef52 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsActions.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsActions.swift
+@@ -35,6 +35,7 @@ enum SettingsDestination {
+     case devices
+     case chatFolders
+     case notificationsAndSounds
++    case hgram
+     case privacyAndSecurity
+     case passwordSetup
+     case dataAndStorage
+@@ -168,6 +169,8 @@ extension SettingsScreen {
+             if let settings = self.currentData?.globalSettings {
+                 self.trimPush(notificationsAndSoundsController(context: context, exceptionsList: settings.notificationExceptions))
+             }
++        case .hgram:
++            self.trimPush(hgramController(context: context))
+         case .privacyAndSecurity:
+             if let settings = self.currentData?.globalSettings {
+                 let _ = (combineLatest(self.blockedPeers.get(), self.hasTwoStepAuth.get())
+diff --git a/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsRowViews.swift b/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsRowViews.swift
+index d1f97fdc..06ddc78f 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsRowViews.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Settings/SettingsRowViews.swift
+@@ -211,6 +211,7 @@ enum SettingsRowBuilder {
+                     cardRows.append(disclosure("notifications", icon: PresentationResourcesSettings.notifications, title: strings.Settings_NotificationsAndSounds, value: warning ? .roundBadge("!", theme.list.itemDestructiveColor) : .none, valueAccessibilityText: warning ? strings.VoiceOver_TabBar_AttentionRequired : nil, destination: .notificationsAndSounds))
+                 case .privacy:
+                     cardRows.append(disclosure("privacy", icon: PresentationResourcesSettings.security, title: strings.Settings_PrivacySettings, destination: .privacyAndSecurity))
++                    cardRows.append(disclosure("hgram", icon: PresentationResourcesSettings.myProfile, title: "AyuGram", destination: .hgram))
+                 case .dataAndStorage:
+                     cardRows.append(disclosure("dataAndStorage", icon: PresentationResourcesSettings.dataAndStorage, title: strings.Settings_ChatSettings, destination: .dataAndStorage))
+                 case .appearance:
+diff --git a/submodules/TelegramUI/Components/ProxyServerPreviewScreen/Sources/ProxyServerPreviewScreen.swift b/submodules/TelegramUI/Components/ProxyServerPreviewScreen/Sources/ProxyServerPreviewScreen.swift
+index ae5cd541..4e08e151 100644
+--- a/submodules/TelegramUI/Components/ProxyServerPreviewScreen/Sources/ProxyServerPreviewScreen.swift
++++ b/submodules/TelegramUI/Components/ProxyServerPreviewScreen/Sources/ProxyServerPreviewScreen.swift
+@@ -196,23 +196,12 @@ private final class ProxyServerPreviewSheetContent: CombinedComponent {
+         }
+         
+         func displayWarningIfNeeded(commit: @escaping () -> Void) {
+-            guard !self.isChecked else {
+-                commit()
+-                return
+-            }
+-            let presentationData = self.sharedContext.currentPresentationData.with { $0 }
+-            let alertController = textAlertController(
+-                sharedContext: self.sharedContext,
+-                title: presentationData.strings.SocksProxySetup_Warning_Title,
+-                text: presentationData.strings.SocksProxySetup_Warning_Text,
+-                actions: [
+-                    TextAlertAction(type: .genericAction, title: presentationData.strings.Common_Cancel, action: {}),
+-                    TextAlertAction(type: .defaultAction, title: presentationData.strings.SocksProxySetup_Warning_Proceed, action: {
+-                        commit()
+-                    })
+-                ]
+-            )
+-            self.controller?.present(alertController, in: .window(.root))
++            let strings = self.sharedContext.currentPresentationData.with { $0.strings }
++            let reason = strings.baseLanguageCode.hasPrefix("ru") ? "Прокси отключены в этой сборке." : "Proxies are disabled in this build."
++            let warning = textAlertController(sharedContext: self.sharedContext, title: "AyuGram", text: reason, actions: [
++                TextAlertAction(type: .defaultAction, title: strings.Common_OK, action: {})
++            ])
++            self.controller?.present(warning, in: .window(.root))
+         }
+     }
+     
+diff --git a/submodules/TelegramUI/Sources/AppDelegate.swift b/submodules/TelegramUI/Sources/AppDelegate.swift
+index 6444271d..66061146 100644
+--- a/submodules/TelegramUI/Sources/AppDelegate.swift
++++ b/submodules/TelegramUI/Sources/AppDelegate.swift
+@@ -304,11 +304,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
+             return existingSession
+         }
+         
+-        let baseAppBundleId = Bundle.main.bundleIdentifier!
+-        let appGroupName = "group.\(baseAppBundleId)"
+-
+         let configuration = URLSessionConfiguration.background(withIdentifier: identifier)
+-        configuration.sharedContainerIdentifier = appGroupName
+         configuration.isDiscretionary = false
+         let session = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
+         self.urlSessions.append(session)
+@@ -564,7 +560,18 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
+         try! PasscodeEnvironment.shared.configure(PasscodeConfiguration(appGroupIdentifier: appGroupName, processRole: .mainApp, biometricKeychainService: walletBiometricKeychainService), privateAccessGroup: {
+             BuildConfig.keychainAccessGroup(baseAppBundleId: baseAppBundleId)
+         })
+-        let maybeAppGroupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName)
++        let maybeAppGroupUrl: URL? = {
++            guard var directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.appendingPathComponent("AyuGram", isDirectory: true) else { return nil }
++            do {
++                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++                var values = URLResourceValues()
++                values.isExcludedFromBackup = true
++                try directory.setResourceValues(values)
++                return directory
++            } catch {
++                return nil
++            }
++        }()
+         
+         let buildConfig = BuildConfig(baseAppBundleId: baseAppBundleId)
+         self.buildConfig = buildConfig
+diff --git a/submodules/TranslateUI/Sources/Translate.swift b/submodules/TranslateUI/Sources/Translate.swift
+index 604d8874..e5d44b09 100644
+--- a/submodules/TranslateUI/Sources/Translate.swift
++++ b/submodules/TranslateUI/Sources/Translate.swift
+@@ -522,107 +522,7 @@ public final class ExperimentalInternalTranslationServiceImpl: ExperimentalInter
+ }
+ 
+ func alternativeTranslateText(text: String, fromLang: String?, toLang: String) -> Signal<(String, [MessageTextEntity])?, TelegramCore.TranslationError> {
+-    return Signal { subscriber in
+-        var task: URLSessionTask?
+-        Queue.concurrentDefaultQueue().async {
+-            let effectiveFromLang: String
+-            if let fromLang {
+-                effectiveFromLang = fromLang
+-            } else {
+-                languageRecognizer.processString(text)
+-                let hypotheses = languageRecognizer.languageHypotheses(withMaximum: 3)
+-                languageRecognizer.reset()
+-                
+-                let filteredLanguages = hypotheses.filter { supportedTranslationLanguages.contains(normalizeTranslationLanguage($0.key.rawValue)) }.sorted(by: { $0.value > $1.value })
+-                if let language = filteredLanguages.first {
+-                    let languageCode = normalizeTranslationLanguage(language.key.rawValue)
+-                    effectiveFromLang = languageCode
+-                } else {
+-                    effectiveFromLang = "en"
+-                }
+-            }
+-            
+-            var uri = "https://translate.goo"
+-            uri += "gleapis.com/transl"
+-            uri += "ate_a"
+-            uri += "/singl"
+-            uri += "e?client=gtx&sl=\(effectiveFromLang.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"
+-            uri += "&tl=\(toLang.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"
+-            uri += "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q="
+-            uri += text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+-            
+-            guard let url = URL(string: uri) else {
+-                subscriber.putError(.generic)
+-                return
+-            }
+-            
+-            var request = URLRequest(url: url)
+-            request.httpMethod = "GET"
+-            request.setValue(getRandomUserAgent(), forHTTPHeaderField: "User-Agent")
+-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+-            
+-            task = URLSession.shared.dataTask(with: request) { data, response, error in
+-                if let error = error {
+-                    print("Translation failed: \(error.localizedDescription)")
+-                    subscriber.putError(.generic)
+-                    return
+-                }
+-                
+-                guard let httpResponse = response as? HTTPURLResponse else {
+-                    subscriber.putError(.generic)
+-                    return
+-                }
+-                
+-                if httpResponse.statusCode != 200 {
+-                    print("Translation failed with status code: \(httpResponse.statusCode)")
+-                    let isRateLimit = httpResponse.statusCode == 429
+-                    subscriber.putError(isRateLimit ? .limitExceeded : .generic)
+-                    return
+-                }
+-                
+-                guard let data = data else {
+-                    subscriber.putError(.generic)
+-                    return
+-                }
+-                
+-                do {
+-                    guard let jsonArray = try JSONSerialization.jsonObject(with: data) as? [Any] else {
+-                        subscriber.putError(.generic)
+-                        return
+-                    }
+-                    
+-                    guard let translationArray = jsonArray.first as? [Any] else {
+-                        subscriber.putError(.generic)
+-                        return
+-                    }
+-                    
+-                    var result = ""
+-                    for element in translationArray {
+-                        if let translationBlock = element as? [Any],
+-                           translationBlock.count > 0,
+-                           let blockText = translationBlock[0] as? String,
+-                           blockText != "null" && !blockText.isEmpty {
+-                            result += blockText
+-                        }
+-                    }
+-                    
+-                    if text.hasPrefix("\n") {
+-                        result = "\n" + result
+-                    }
+-                    
+-                    subscriber.putNext((result, []))
+-                    subscriber.putCompletion()
+-                } catch {
+-                    print("JSON parsing error: \(error)")
+-                    subscriber.putError(.generic)
+-                }
+-            }
+-            task?.resume()
+-        }
+-        return ActionDisposable {
+-            task?.cancel()
+-        }
+-    }
++    return .fail(.generic)
+ }
+ 
+ func getRandomUserAgent() -> String {
+diff --git a/submodules/WalletContext/Sources/WalletEngineRuntime.swift b/submodules/WalletContext/Sources/WalletEngineRuntime.swift
+index a75f07fe..29b40f5a 100644
+--- a/submodules/WalletContext/Sources/WalletEngineRuntime.swift
++++ b/submodules/WalletContext/Sources/WalletEngineRuntime.swift
+@@ -1424,11 +1424,7 @@ actor WalletEngineRuntime {
+         config: WalletClientConfig,
+         statuslessHost: WalletEngineStatuslessHost? = nil
+     ) throws -> WalletClient {
+-        try WalletClient.newStatusless(
+-            config: config,
+-            statuslessHost: statuslessHost ?? self.statuslessHost,
+-            platformHost: self.platformHost
+-        )
++        throw WalletContext.WalletError.unavailable
+     }
+ 
+     private func sendRecoveringStuckClient(
+diff --git a/submodules/WalletContext/Sources/WalletStreaming.swift b/submodules/WalletContext/Sources/WalletStreaming.swift
+index 722576f6..5e01855e 100644
+--- a/submodules/WalletContext/Sources/WalletStreaming.swift
++++ b/submodules/WalletContext/Sources/WalletStreaming.swift
+@@ -142,47 +142,7 @@ actor WalletURLSessionStreamingTransport {
+     }
+ 
+     func connect(subscription: Data) async throws {
+-        guard subscription.count <= walletStreamingMaximumFrameBytes else {
+-            throw WalletStreamingError.frameTooLarge
+-        }
+-        let url = try await self.provider.url()
+-        try Task.checkCancellation()
+-
+-        var request = URLRequest(url: url)
+-        request.cachePolicy = .reloadIgnoringLocalCacheData
+-        request.timeoutInterval = 60
+-        request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+-
+-        let configuration = URLSessionConfiguration.ephemeral
+-        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+-        configuration.urlCache = nil
+-        configuration.httpCookieStorage = nil
+-        configuration.httpShouldSetCookies = false
+-        configuration.timeoutIntervalForRequest = 60
+-        configuration.timeoutIntervalForResource = 24 * 60 * 60
+-
+-        let delegate = WalletStreamingSessionDelegate(expectedURL: url, logger: self.logger)
+-        let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
+-        let task = session.webSocketTask(with: request)
+-        task.maximumMessageSize = walletStreamingMaximumFrameBytes
+-        let connectionId = UUID()
+-        self.connectionId = connectionId
+-        self.session = session
+-        self.task = task
+-        task.resume()
+-
+-        do {
+-            try await self.send(message: subscription)
+-        } catch {
+-            if self.connectionId == connectionId {
+-                self.connectionId = nil
+-                self.task = nil
+-                self.session = nil
+-            }
+-            task.cancel(with: .goingAway, reason: nil)
+-            session.invalidateAndCancel()
+-            throw error
+-        }
++        throw WalletStreamingError.notConnected
+     }
+ 
+     func send(message: Data) async throws {
+diff --git a/submodules/WebUI/Sources/WebAppController.swift b/submodules/WebUI/Sources/WebAppController.swift
+index 4122af33..10ed7ce4 100644
+--- a/submodules/WebUI/Sources/WebAppController.swift
++++ b/submodules/WebUI/Sources/WebAppController.swift
+@@ -532,50 +532,8 @@ public final class WebAppController: ViewController, AttachmentContainable {
+         }
+         
+         private func load(url: URL) {
+-            /*#if DEBUG
+-            if "".isEmpty {
+-                if #available(iOS 16.0, *) {
+-                    let documentsPath = URL.documentsDirectory.path(percentEncoded: false)
+-                    
+-                    var hasher = SHA256()
+-                    var urlString = url.absoluteString
+-                    if let range = urlString.firstRange(of: "#") {
+-                        urlString.removeSubrange(range.lowerBound...)
+-                    }
+-                    hasher.update(data: urlString.data(using: .utf8)!)
+-                    let digest = Data(hasher.finalize())
+-                    let urlHash = hexString(digest)
+-                    
+-                    let cachedFilePath = documentsPath.appending("\(urlHash).bin")
+-                    
+-                    Task {
+-                        do {
+-                            let data: Data
+-                            if let cachedData = try? Data(contentsOf: URL(fileURLWithPath: cachedFilePath)) {
+-                                data = cachedData
+-                                print("Loaded from cache at \(cachedFilePath)")
+-                            } else {
+-                                let (loadedData, _) = try await URLSession.shared.data(from: url)
+-                                data = loadedData
+-                                try loadedData.write(to: URL(fileURLWithPath: cachedFilePath), options: .atomic)
+-                            }
+-                            self.webView?.load(data, mimeType: "text/html", characterEncodingName: "utf-8", baseURL: url)
+-                        } catch let e {
+-                            print("\(e)")
+-                        }
+-                    }
+-                }
+-                
+-                return
+-            }
+-            #endif*/
+-
+-            if self.controller?.sameOrigin == true {
+-                self.webView?.bindTrustedOrigin(from: url)
+-            } else {
+-                self.webView?.setupEventProxySource()
+-            }
+-            self.webView?.load(URLRequest(url: url))
++            self.webView?.loadHTMLString("<meta name=viewport content='width=device-width'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><h3>AyuGram</h3><p>Внешнее содержимое отключено.</p><p>External content is disabled.</p>", baseURL: nil)
++            self.webView?.alpha = 1.0
+         }
+         
+         fileprivate func loadExternal(url: String) {
+diff --git a/third-party/wallet-engine/Bindgen.Cargo.Bazel.lock b/third-party/wallet-engine/Bindgen.Cargo.Bazel.lock
+index 6e3aada0..5d4eec7b 100644
+--- a/third-party/wallet-engine/Bindgen.Cargo.Bazel.lock
++++ b/third-party/wallet-engine/Bindgen.Cargo.Bazel.lock
+@@ -10,9 +10,9 @@ checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.102"
++version = "1.0.103"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++checksum = "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+ 
+ [[package]]
+ name = "askama"
+@@ -359,9 +359,9 @@ checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
+ 
+ [[package]]
+ name = "rustix"
+-version = "1.1.4"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
++checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+ dependencies = [
+  "bitflags",
+  "errno",
+@@ -432,9 +432,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+diff --git a/third-party/wallet-engine/Cargo.Bazel.lock b/third-party/wallet-engine/Cargo.Bazel.lock
+index ec633428..d75cb2d4 100644
+--- a/third-party/wallet-engine/Cargo.Bazel.lock
++++ b/third-party/wallet-engine/Cargo.Bazel.lock
+@@ -34,9 +34,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.102"
++version = "1.0.103"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++checksum = "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+ 
+ [[package]]
+ name = "arrayvec"
+@@ -552,9 +552,9 @@ checksum = "26b73573e6edcd2af0cdf47bd6cb58f0b3839491263c314eaad1ccf24430e1de"
+ 
+ [[package]]
+ name = "form_urlencoded"
+-version = "1.2.2"
++version = "1.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
++checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+ dependencies = [
+  "percent-encoding",
+ ]
+@@ -1237,9 +1237,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustix"
+-version = "1.1.4"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
++checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+ dependencies = [
+  "bitflags",
+  "errno",
+@@ -1353,9 +1353,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+@@ -1804,14 +1804,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "url"
+-version = "2.5.7"
++version = "2.5.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "08bc136a29a3d1758e07a9cca267be308aeebf5cfd5a10f3f67ab2097683ef5b"
++checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
+ dependencies = [
+  "form_urlencoded",
+  "idna",
+  "percent-encoding",
+  "serde",
++ "serde_derive",
+ ]
+ 
+ [[package]]
+diff --git a/submodules/TelegramUniversalVideoContent/Sources/WebEmbedPlayerNode.swift b/submodules/TelegramUniversalVideoContent/Sources/WebEmbedPlayerNode.swift
+index 781ebfeb..c5fd6c78 100644
+--- a/submodules/TelegramUniversalVideoContent/Sources/WebEmbedPlayerNode.swift
++++ b/submodules/TelegramUniversalVideoContent/Sources/WebEmbedPlayerNode.swift
+@@ -126,20 +126,10 @@ final class WebEmbedPlayerNode: ASDisplayNode, WKNavigationDelegate {
+         }
+         self.view.addSubview(self.webView)
+         
+-        self.impl.setup(self.webView, userContentController: userContentController, evaluateJavaScript: { [weak self] js, completion in
+-            self?.evaluateJavaScript(js: js, completion: completion)
+-        }, updateStatus: { [weak self] status in
+-            self?.statusValue.set(status)
+-        }, onPlaybackStarted: { [weak self] in
+-            self?.readyValue.set(true)
+-        })
++        self.webView.loadHTMLString("<meta name=viewport content='width=device-width'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><h3>AyuGram</h3><p>Внешнее содержимое отключено.</p><p>External content is disabled.</p>", baseURL: nil)
+     }
+     
+     deinit {
+-        let webView = self.webView
+-        Queue.mainQueue().after(1.0) {
+-            print(webView.debugDescription)
+-        }
+         func disableGestures(view: UIView) {
+             if let recognizers = view.gestureRecognizers {
+                 for recognizer in recognizers {
+@@ -178,7 +168,7 @@ final class WebEmbedPlayerNode: ASDisplayNode, WKNavigationDelegate {
+     }
+ 
+     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+-        self.impl.pageReady()
++        self.readyValue.set(true) // The static notice is ready. Player status stays paused.
+     }
+ 
+     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+diff --git a/submodules/MtProtoKit/Sources/MTHttpRequestOperation.m b/submodules/MtProtoKit/Sources/MTHttpRequestOperation.m
+index a54657c2..20a32881 100644
+--- a/submodules/MtProtoKit/Sources/MTHttpRequestOperation.m
++++ b/submodules/MtProtoKit/Sources/MTHttpRequestOperation.m
+@@ -23,36 +23,7 @@
+ }
+ 
+ + (MTSignal *)dataForHttpUrl:(NSURL *)url headers:(NSDictionary *)headers {
+-    return [[MTSignal alloc] initWithGenerator:^id<MTDisposable>(MTSubscriber *subscriber) {
+-        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+-        [headers enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSString *value, __unused BOOL *stop) {
+-            [request setValue:value forHTTPHeaderField:key];
+-        }];
+-        
+-        NSURLSessionDataTask *dataTask = [[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse * response, NSError *error) {
+-            if (error) {
+-                [subscriber putError:error];
+-            } else {
+-                if ([response isKindOfClass:[NSHTTPURLResponse class]]) {
+-                    NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
+-                    MTHttpResponse *result = [[MTHttpResponse alloc] initWithHeaders:httpResponse.allHeaderFields data:data];
+-                    [subscriber putNext:result];
+-                    [subscriber putCompletion];
+-                } else {
+-                    [subscriber putError:nil];
+-                }
+-            }
+-        }];
+-        [dataTask resume];
+-        
+-        __weak NSURLSessionDataTask *weakDataTask = dataTask;
+-        return [[MTBlockDisposable alloc] initWithBlock:^
+-        {
+-            __strong NSURLSessionDataTask *strongDataTask = weakDataTask;
+-            if (strongDataTask) {
+-                [strongDataTask cancel];
+-            }
+-        }];
+-    }];
++    // This convenience helper fetches arbitrary URLs outside Telegram's MTProto transport.
++    return [MTSignal fail:[NSError errorWithDomain:NSURLErrorDomain code:NSURLErrorUnsupportedURL userInfo:nil]];
+ }
+ @end
+diff --git a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
+index 7256668b..046bcf3b 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
+@@ -22,7 +22,9 @@ private final class AccountPresenceManagerImpl {
+         self.queue = queue
+         self.network = network
+         
+-        self.shouldKeepOnlinePresenceDisposable = (shouldKeepOnlinePresence
++        let preferences: Signal<AyuMask, NoError> = network.hgramRecord.map { AyuPrivacy.forRecord($0).changes } ?? .single([])
++        self.shouldKeepOnlinePresenceDisposable = (combineLatest(shouldKeepOnlinePresence, preferences)
++        |> map { active, mask in active && !mask.contains(.online) }
+         |> distinctUntilChanged
+         |> deliverOn(self.queue)).start(next: { [weak self] value in
+             guard let `self` = self else {
+diff --git a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
+index e8e08874..004324c6 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
+@@ -143,6 +143,13 @@ private func actionFromActivity(_ activity: PeerInputActivity?) -> Api.SendMessa
+ 
+ private func requestActivity(postbox: Postbox, network: Network, accountPeerId: PeerId, peerId: PeerId, threadId: Int64?, activity: PeerInputActivity?) -> Signal<Void, NoError> {
+     return postbox.transaction { transaction -> Signal<Void, NoError> in
++        if let record = network.hgramRecord {
++            let mask = AyuPrivacy.forRecord(record).current
++            if (activity == .typingText && mask.contains(.typing)) ||
++                (activity == .recordingVoice && mask.contains(.voice)) {
++                return .complete()
++            }
++        }
+         if let peer = transaction.getPeer(peerId) {
+             if peerId == accountPeerId {
+                 return .complete()
+diff --git a/submodules/TelegramUI/Sources/ChatController.swift b/submodules/TelegramUI/Sources/ChatController.swift
+index 51ea8df4..06b4c322 100644
+--- a/submodules/TelegramUI/Sources/ChatController.swift
++++ b/submodules/TelegramUI/Sources/ChatController.swift
+@@ -6889,9 +6889,11 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
+             context.sharedContext.applicationBindings.applicationInForeground,
+             self.canReadHistory.get(),
+             self.hasBrowserOrAppInFront.get(),
+-            context.sharedContext.applicationBindings.chatReadsHeld
+-        ) |> map { inForeground, globallyEnabled, hasBrowserOrWebAppInFront, chatReadsHeld in
+-            return inForeground && globallyEnabled && !hasBrowserOrWebAppInFront && !chatReadsHeld
++            context.sharedContext.applicationBindings.chatReadsHeld,
++            AyuPrivacy.forRecord(context.account.id.int64).changes
++        ) |> map { [weak self] inForeground, globallyEnabled, hasBrowserOrWebAppInFront, chatReadsHeld, mask in
++            let secret = self?.chatLocation.peerId?.namespace == Namespaces.Peer.SecretChat
++            return inForeground && globallyEnabled && !hasBrowserOrWebAppInFront && !chatReadsHeld && (secret || !mask.contains(.reads))
+         } |> deliverOnMainQueue).startStrict(next: { [weak self] value in
+             if let strongSelf = self, strongSelf.canReadHistoryValue != value {
+                 strongSelf.canReadHistoryValue = value
+diff --git a/submodules/TelegramCore/Sources/State/Sync/StateReplay+Messages.swift b/submodules/TelegramCore/Sources/State/Sync/StateReplay+Messages.swift
+index 5244f7b5..222b4755 100644
+--- a/submodules/TelegramCore/Sources/State/Sync/StateReplay+Messages.swift
++++ b/submodules/TelegramCore/Sources/State/Sync/StateReplay+Messages.swift
+@@ -326,7 +326,13 @@ extension ReplayContext {
+     
+     func applyDeleteMessagesWithGlobalIds(_ ids: [Int32]) {
+         // An id that names no stored message names no chat: the counters that could count it are forgotten.
+-        let attributed = transaction.messageIdsForGlobalIds(ids).count
++        let attributedIds = transaction.messageIdsForGlobalIds(ids)
++        if let record = AyuPrivacy.record(for: postbox) {
++            for id in Set(attributedIds) {
++                hgramCapture(transaction: transaction, record: record, owner: accountPeerId, id: id, kind: .incomingDeletion)
++            }
++        }
++        let attributed = attributedIds.count
+         var resourceIds: [MediaResourceId] = []
+         transaction.deleteMessagesWithGlobalIds(ids, forEachMedia: { media in
+             addMessageMediaResourceIdsToRemove(media: media, resourceIds: &resourceIds)
+@@ -341,6 +347,11 @@ extension ReplayContext {
+     }
+     
+     func applyDeleteMessages(_ ids: [MessageId]) {
++        if let record = AyuPrivacy.record(for: postbox) {
++            for id in Set(ids) {
++                hgramCapture(transaction: transaction, record: record, owner: accountPeerId, id: id, kind: .incomingDeletion)
++            }
++        }
+         _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: ids, manualAddMessageThreadStatsDifference: { id, add, remove in
+             self.addMessageThreadStatsDifference(threadKey: id, remove: remove, addedMessagePeer: nil, addedMessageId: nil, isOutgoing: false)
+         })
+@@ -361,6 +372,13 @@ extension ReplayContext {
+     }
+     
+     func applyEditMessage(_ id: MessageId, _ message: StoreMessage) {
++        if let record = AyuPrivacy.record(for: postbox), case let .Id(updatedId) = message.id, updatedId == id,
++           message.authorId == id.peerId, message.flags.contains(.Incoming), !message.flags.contains(.CopyProtected),
++           message.forwardInfo == nil, message.media.isEmpty, !message.text.isEmpty,
++           message.attributes.contains(where: { $0 is EditedMessageAttribute }),
++           !message.attributes.contains(where: { $0 is AutoremoveTimeoutMessageAttribute || $0 is AutoclearTimeoutMessageAttribute || $0 is EphemeralMessageAttribute || $0 is EphemeralReplacementMessageAttribute || $0 is RichTextMessageAttribute }) {
++            hgramCapture(transaction: transaction, record: record, owner: accountPeerId, id: id, kind: .incomingEdit, replacement: message.text)
++        }
+         var generatedEvent: (reactionAuthor: Peer, reaction: MessageReaction.Reaction, message: Message, timestamp: Int32)?
+         transaction.updateMessage(id, update: { previousMessage in
+             let peers: [PeerId:Peer] = previousMessage.peers.reduce([:], { current, value in
+diff --git a/submodules/BuildConfig/Sources/BuildConfig.m b/submodules/BuildConfig/Sources/BuildConfig.m
+--- a/submodules/BuildConfig/Sources/BuildConfig.m
++++ b/submodules/BuildConfig/Sources/BuildConfig.m
+@@ -133,6 +133,22 @@
+     if (self != nil) {
+         _apiId = APP_CONFIG_API_ID;
+         _apiHash = @(APP_CONFIG_API_HASH);
++        // Added on the owner's PC before signing. No GitHub secrets or remote configuration.
++        if (_apiId == 0 && _apiHash.length == 0) {
++            NSURL *url = [[NSBundle mainBundle] URLForResource:@"AyuLocal" withExtension:@"plist"];
++            NSData *data = url == nil ? nil : [NSData dataWithContentsOfURL:url];
++            id config = data == nil ? nil : [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:NULL];
++            if ([config isKindOfClass:[NSDictionary class]]) {
++                NSNumber *number = config[@"id"];
++                NSString *hashValue = config[@"hash"];
++                if ([number isKindOfClass:[NSNumber class]] && number.longLongValue > 0 && number.longLongValue <= INT32_MAX &&
++                    [hashValue isKindOfClass:[NSString class]] && hashValue.length == 32 &&
++                    [hashValue rangeOfCharacterFromSet:[[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"] invertedSet]].location == NSNotFound) {
++                    _apiId = number.intValue;
++                    _apiHash = [hashValue copy];
++                }
++            }
++        }
+         
+         _dataDict = [[NSMutableDictionary alloc] init];
+         

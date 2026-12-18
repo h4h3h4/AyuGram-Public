@@ -1,0 +1,141 @@
+name: AyuGram iOS
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "check = source and vault tests, control = upstream build, sync = sync tests, template = unsigned app without credentials"
+        type: choice
+        required: true
+        default: check
+        options: [check, control, sync, template]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ayugram-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      target: ${{ steps.plan.outputs.target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          REQUEST: ${{ inputs.target }}
+        run: |
+          mode="${REQUEST:-check}"
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then mode=check; fi
+          echo "target=$mode" >> "$GITHUB_OUTPUT"
+      - name: Validate source package and negative tests
+        run: |
+          python3 scripts/checks.py
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Verify the upstream commit and apply changes
+        run: |
+          python3 scripts/prepare.py "$RUNNER_TEMP/tg" --fetch review
+          python3 scripts/checks.py "$RUNNER_TEMP/tg"
+      - name: Inventory and vulnerability scan of public dependencies
+        run: |
+          python3 scripts/network.py "$RUNNER_TEMP/tg" "$RUNNER_TEMP/network.tsv"
+          python3 scripts/audit.py "$RUNNER_TEMP/tg" "$RUNNER_TEMP/osv.json"
+      - name: Keep only review reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-review
+          path: |
+            ${{ runner.temp }}/osv.json
+            ${{ runner.temp }}/network.tsv
+          retention-days: 7
+          if-no-files-found: warn
+
+  vault:
+    needs: checks
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash scripts/mac.sh
+      - name: Test CryptoKit vault and parse settings
+        run: |
+          xcrun swiftc -swift-version 5 -parse-as-library -warnings-as-errors \
+            overlay/submodules/TelegramCore/Sources/HGram/HGramHistory.swift tests/HistoryTests.swift \
+            -o "$RUNNER_TEMP/vault-tests"
+          "$RUNNER_TEMP/vault-tests"
+          xcrun swiftc -frontend -parse overlay/submodules/SettingsUI/Sources/HGramController.swift
+          xcrun --sdk iphoneos swiftc -typecheck -swift-version 5 -warnings-as-errors \
+            -target arm64-apple-ios15.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
+            overlay/submodules/TelegramCore/Sources/HGram/HGramHistory.swift
+
+  control:
+    needs: [checks, vault]
+    if: needs.checks.outputs.target == 'control' || needs.checks.outputs.target == 'template'
+    runs-on: xcode-27
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash scripts/mac.sh
+      - name: Build unmodified Telegram sources without credentials
+        run: |
+          python3 scripts/prepare.py "$RUNNER_TEMP/tg" --fetch full --upstream
+          python3 scripts/build.py "$RUNNER_TEMP/tg" --control
+
+  sync:
+    needs: [checks, vault]
+    if: needs.checks.outputs.target == 'sync' || needs.checks.outputs.target == 'template'
+    runs-on: xcode-27
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash scripts/mac.sh
+      - name: Exercise upstream state synchronization and Lean tests on the modified sources
+        run: |
+          python3 scripts/prepare.py "$RUNNER_TEMP/tg" --fetch full
+          python3 scripts/build.py "$RUNNER_TEMP/tg" --sync-tests
+
+  template:
+    needs: [checks, vault, control, sync]
+    if: github.event_name == 'workflow_dispatch' && needs.checks.outputs.target == 'template' && github.ref_name == github.event.repository.default_branch
+    runs-on: xcode-27
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash scripts/mac.sh
+      - name: Recreate and inspect the pinned sources without credentials
+        run: |
+          python3 scripts/prepare.py "$RUNNER_TEMP/tg" --fetch full
+          python3 scripts/checks.py "$RUNNER_TEMP/tg"
+      - name: Build a credential-free template
+        run: python3 scripts/build.py "$RUNNER_TEMP/tg"
+      - name: Upload the unsigned IPA and SHA-256 only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AyuGram-template-${{ github.run_number }}
+          path: |
+            dist/AyuGram-template.ipa
+            dist/AyuGram-template.ipa.sha256
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
