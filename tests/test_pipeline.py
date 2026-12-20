@@ -18,6 +18,13 @@ import prepare
 
 
 class BuildTests(unittest.TestCase):
+    def test_serial_sync_keeps_every_target(self):
+        source = "TEST_SUITES = " + repr({"sync": list(build.SYNC_TARGETS)})
+        self.assertEqual(build.sync_args(source), ["--target=" + target for target in build.SYNC_TARGETS])
+        for targets in ([], list(build.SYNC_TARGETS[:-1]), list(build.SYNC_TARGETS) + ["//extra"]):
+            with self.assertRaises(RuntimeError):
+                build.sync_args("TEST_SUITES = " + repr({"sync": targets}))
+
     def test_large_sync_failure_summary(self):
         import tempfile
         from contextlib import redirect_stdout

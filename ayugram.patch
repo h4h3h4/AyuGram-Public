@@ -1917,3 +1917,73 @@ diff --git a/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreOutboxTests.swi
          XCTAssertTrue(self.server.waitForRequest(saveAppLog, count: 1, timeout: 40.0), "the app log was not sent after its delay")
          let elapsed = CFAbsoluteTimeGetCurrent() - start
          XCTAssertGreaterThanOrEqual(elapsed, 29.0, "sent before its 30 s delay")
+diff --git a/submodules/TelegramCore/Tests/StateSync/MessageCounterScreensTests.swift b/submodules/TelegramCore/Tests/StateSync/MessageCounterScreensTests.swift
+--- a/submodules/TelegramCore/Tests/StateSync/MessageCounterScreensTests.swift
++++ b/submodules/TelegramCore/Tests/StateSync/MessageCounterScreensTests.swift
+@@ -68,6 +68,14 @@
+         XCTAssertEqual(self.log(), ["1:a"])
+     }
+ 
++    private func waitForRoutes(_ expected: [String]) {
++        let deadline = ProcessInfo.processInfo.systemUptime + 2.0
++        while self.log().count < expected.count && ProcessInfo.processInfo.systemUptime < deadline {
++            self.wait(0.01)
++        }
++        XCTAssertEqual(self.log(), expected)
++    }
++
+     /// Batch 6: a screen that comes back for less than the show's delay (a cancelled back swipe) asks nothing.
+     func testAShowUndoneWithinItsDelayRoutesNothing() {
+         let screens = self.makeScreens()
+@@ -75,9 +83,16 @@
+         screens.setShown(context: 1, isShown: false)
+         self.wait(self.hideDelay + 0.2)
+         XCTAssertEqual(self.log(), ["1:a", "1:"])
+-        screens.setShown(context: 1, isShown: true)
+-        self.wait(0.05)
+-        screens.setShown(context: 1, isShown: false)
++        // Schedule the cancellation on the screen queue, independent of the test thread.
++        let cancelled = self.expectation(description: "cancelled show")
++        self.queue.sync {
++            screens.setShown(context: 1, isShown: true)
++            self.queue.after(0.05) {
++                screens.setShown(context: 1, isShown: false)
++                cancelled.fulfill()
++            }
++        }
++        self.wait(for: [cancelled], timeout: 2.0)
+         self.wait(self.showDelay + self.hideDelay + 0.2)
+         XCTAssertEqual(self.log(), ["1:a", "1:"])
+     }
+@@ -195,8 +210,10 @@
+         screens.setUpdating(true)
+         screens.setUpdating(false)
+         self.shown(screens, 1, [self.a])
++        self.waitForRoutes(["1:a"])
+         self.wait(self.recentlyAsked + 0.1)
+         self.shown(screens, 2, [self.a, self.b])
++        self.waitForRoutes(["1:a", "2:a,b"])
+         screens.setUpdating(true)
+         screens.setUpdating(false)
+         XCTAssertEqual(self.log(), ["1:a", "2:a,b", "1:", "2:", "1:a", "2:a,b"])
+diff --git a/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreHostTests.swift b/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreHostTests.swift
+--- a/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreHostTests.swift
++++ b/submodules/TelegramCore/Tests/StateSync/LeanSyncCoreHostTests.swift
+@@ -528,8 +528,15 @@
+         }
+         XCTAssertTrue(self.server.release(Name.getDialogs, with: .result(StateSyncApi.dialogs())))
+ 
+-        XCTAssertFalse(self.server.waitForRequest(Name.getState, count: 2, timeout: 0.15), "getState again before the backoff: \(self.server.requestNames)")
+-        XCTAssertTrue(self.server.waitForRequest(Name.getState, count: 2, timeout: 5.0), "no getState after the backoff: \(self.server.requestNames)")
++        // A sleeping test thread can wake up after the retry. Check the actual
++        // request times on the fake server's monotonic clock instead.
++        XCTAssertTrue(self.server.waitForRequest(Name.getState, count: 2, timeout: 5.0), "no getState after the backoff")
++        let requests = self.server.requests
++        guard let answered = requests.first(where: { $0.name == Name.getDialogs })?.answeredAt,
++              let retry = requests.filter({ $0.name == Name.getState }).dropFirst().first else {
++            return XCTFail("Missing first-launch dialog answer or getState retry")
++        }
++        XCTAssertGreaterThanOrEqual(retry.sentAt - answered, 0.15, "getState again before the backoff")
+         XCTAssertNil(self.fixture.accountState())
+     }
+ 

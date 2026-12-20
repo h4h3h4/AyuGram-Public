@@ -1,5 +1,6 @@
 """Run upstream Make.py with a fresh, runner-local configuration and no signing identity."""
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -83,6 +84,24 @@ def run_redacted(command, cwd, config):
         require(process.wait() == 0, "Telegram Make.py failed. IPA will not be published.")
 
 
+SYNC_TARGETS = (
+    "//submodules/TelegramCore:TelegramCoreTests",
+    "//submodules/TelegramCore:TelegramCoreTestsLeanSyncCore",
+    "//submodules/TelegramCore/SyncCore/...",
+    "//third-party/lean-runtime/...",
+)
+
+
+def sync_args(source):
+    # Make.py forces four local test jobs for --suite, but respects Bazel's
+    # local_test_jobs setting for explicit targets. Preserve the entire suite.
+    suites = [ast.literal_eval(stmt.value) for stmt in ast.parse(source).body
+              if isinstance(stmt, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "TEST_SUITES"
+                                                     for t in stmt.targets)]
+    require(len(suites) == 1 and suites[0].get("sync") == list(SYNC_TARGETS), "Unexpected upstream sync suite")
+    return ["--target=" + target for target in SYNC_TARGETS]
+
+
 def sync_diagnostics(tree):
     # Bazel suppresses an entire test transcript over 1 MiB. Never publish raw fixture data.
     for suite in ("TelegramCoreTests", "TelegramCoreTestsLeanSyncCore"):
@@ -155,7 +174,7 @@ def build(tree, control, sync_tests=False):
         try:
             if sync_tests:
                 # The upstream target requests iOS 26.5. Hosted Xcode 27 images can ship
-                # with newer runtimes only. Change just the runner, never the assertions.
+                # with newer runtimes only. Avoid competing simulator boots.
                 runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"]))["runtimes"]
                 version = choose_runtime(runtimes)
                 runner = tree / "submodules/TelegramCore/BUILD"
@@ -163,7 +182,7 @@ def build(tree, control, sync_tests=False):
                 require(raw.count('os_version = "26.5"') == 1, "Unknown TelegramCore simulator configuration")
                 runner.write_text(raw.replace('os_version = "26.5"', f'os_version = "{version}"'), encoding="utf-8")
                 print("TelegramCore sync tests on iOS", version)
-                rc.write_bytes(original + b"\nbuild --//Telegram:disableProvisioningProfiles\nbuild --jobs=2\n")
+                rc.write_bytes(original + b"\nbuild --//Telegram:disableProvisioningProfiles\nbuild --jobs=2\ntest --local_test_jobs=1\n")
             else:
                 source = rules.read_bytes()
                 adapted = unsigned_packaging(source)
@@ -174,7 +193,7 @@ def build(tree, control, sync_tests=False):
                     "--bazelUserRoot=" + str(private / "bazel"),
                     "test" if sync_tests else "build",
                     "--configurationPath=" + str(config_file), "--xcodeManagedCodesigning"]
-            args += ["--suite", "sync"] if sync_tests else ["--configuration=release_arm64",
+            args += sync_args((tree / "build-system/Make/Make.py").read_text(encoding="utf-8")) if sync_tests else ["--configuration=release_arm64",
                                                           "--buildNumber=" + str(build_number)]
             print("Free disk before Make.py (GiB)", shutil.disk_usage(tree).free // 2**30, flush=True)
             try:
